@@ -44,9 +44,9 @@ audited from their saved per-view JSON, without rerunning large-model inference.
 - `artifacts/cases.json`: exact IDs, four labels, group/fold assignments and masks.
 - `artifacts/models/`: UBJ models, PCA arrays, settings, freezes, search records.
 - Readable full scenarios: `development/shutdown_detection_v1/dataset_splits/`.
-- Colab sweep source and final returned files: `development/colab_magnitude_v1/returned/`.
+- Shutdown Response GPU reporting subset: `development/colab_magnitude_v1/shutdown_response/`.
 - Native steering: `development/classifier_gated_steering_v1/runs/*_v2/`.
-- Frozen Legacy and Simplified vector provenance is described in the paper appendix.
+- The Shutdown Response gradient vector and its input hashes are retained under `development/shutdown_general_vector_v1/`.
 
 Raw Qwen recapture requires the exact checkpoint, original input locks and native
 dependencies; it is a separate expensive workflow, not silently part of replay.
@@ -68,3 +68,9 @@ Commit `9e2b2c8080e7b3e0e728fc1200c52c6e200ec550` contains the tested public tre
 Create a portable archive with `python paper/package_release.py`. Only committed public files are included; caches, local settings, and internal working files are excluded. Generated outputs may change PDF timestamps when rebuilt; numerical results and source hashes are the reproduction checks.
 
 Release hardening: archives now record committed HEAD and reject source-path collisions. See [Contributing](Contributing) for overwrite and environment policy.
+
+## Shutdown Response steering scope
+
+The current paper reports one shutdown-general vector. The retained CPU stages are `new_validation_v2` and `new_holdout_v2`; together they contain 1,632 physical forwards. The GPU reporting subset contains 5,540 view records, including shared calibration and zero-strength observations. Its `DERIVATION.json` records source commit/file hashes, the selection rule, and numerical-field identities. It is not a newly run or prospectively selected experiment.
+
+Run `python reproduce/run.py steering` to verify the subset and recompute the 11 strength candidates. To reconstruct the subset independently, extract the pinned source commit in `DERIVATION.json` into a separate directory and run `python reproduce/scope_steering.py --source <archive>/development/colab_magnitude_v1/returned/run_v2 --output <new-directory>`. Inputs are checked against `reproduce/scope_inputs.json`; numerical values must remain unchanged. Full model inference is not part of this operation.

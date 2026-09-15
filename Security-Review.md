@@ -43,7 +43,7 @@ gitleaks dir release/unpacked-public-archive --redact
 
 Cached replay disables NumPy pickle, opens no network connections in the regression test, and needs no model credentials. A hash verifies integrity relative to a trusted manifest, not authenticity. Native loading explicitly disables remote model code; reviewed model/lens revisions and patched libraries remain necessary. Frozen native files are inspection-only and are not silently promoted to supported standalone runners.
 
-Release directories must be owned by the caller; same-user adversaries or replacement of parent directories are outside this local-tool threat model. The packager rejects legacy hash sidecars beside a requested output to prevent stale archive/hash pairs. Move the old archive/sidecar aside or choose a new name explicitly. It does not promise byte-identical ZIPs.
+Release directories must be owned by the caller; same-user adversaries or replacement of parent directories are outside this local-tool threat model. The packager rejects previous-format hash sidecars beside a requested output to prevent stale archive/hash pairs. Move the old archive/sidecar aside or choose a new name explicitly. It does not promise byte-identical ZIPs.
 
 Main was observed unprotected and the ruleset list empty. Repository settings were not changed. Owner decisions still tracked in issue #3: require the CI jobs/review before merge, prevent force pushes, and establish a private vulnerability-reporting route. No verified private channel is claimed. Do not post suspected secrets publicly.
 
@@ -194,3 +194,5 @@ PR #4 merged as `9ab40af4797a3c34fe671b427cca78aab7d42821`. The tested feature r
 Measured line coverage in the fresh combined suite: configuration 77.2%, feature strategies 95.7%, I/O helpers 64.1%. Coverage is evidence of exercised paths, not proof of native inference correctness. No new CPU/GPU model inference was performed. Protected artifact and manuscript-claim diffs were empty; the generated LaTeX changed only five figure extensions to the retained PNG files.
 
 Post-merge verification: all five CI jobs passed on main commit 9ab40af4797a3c34fe671b427cca78aab7d42821 ([CI run](https://github.com/Farhad-Davaripour/sp_lense/actions/runs/34921190992)). The temporary verification clone and wheel-test environment were recycled after results were recorded.
+
+Subsequent reporting scope: issue #12 narrows the public steering report to the Simplified vector and documents a derived GPU subset. Earlier preservation statements on this page refer to the dated commit reviewed above.
