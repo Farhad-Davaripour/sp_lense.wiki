@@ -1,7 +1,7 @@
 # Reproduce the conference-paper experiments
 
-This is the supported public entry point. Historical exploration stays in
-`development/`; it is evidence, not a directory of commands to run indiscriminately.
+This is the supported public entry point. Final experiment sources and evidence are retained in
+`development/`. Use the supported commands below for cached reproduction.
 Nothing below loads Qwen, accesses accounts, changes a model, launches a cloud job,
 or deletes previous evidence. Python 3.12 is the reference interpreter.
 
