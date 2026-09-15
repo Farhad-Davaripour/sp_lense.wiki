@@ -1,29 +1,46 @@
 # Contributing
 
-Use Python 3.12 in a virtual environment, from the repository root. Install the package rather than adding scripts to `PYTHONPATH`.
+Use Python 3.12 on Windows or Linux. Detailed methods and guidance remain in the
+[wiki](https://github.com/Farhad-Davaripour/sp_lense/wiki/Contributing).
 
-| Work | Install | Verification |
-| --- | --- | --- |
-| Lightweight development | `python -m pip install -e ".[dev]"` | `python -m pytest -q --suite light` |
-| Synthetic tensor tests | Add `-r requirements-research-tests.txt` | `python -m pytest -q --suite research` |
-| Classifier reproduction | Add `-r reproduce/requirements-core.txt` | `python -m pytest -q --suite reproduction` and `python reproduce/run.py replay` |
-| Paper generation | Add `-r reproduce/requirements-paper.txt` | `python reproduce/run.py figures`, `audit`, and `paper` |
-| Native model experiments | Add `-r requirements-research.txt` | Separate explicit model runs; never part of lightweight CI |
+```sh
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux: source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python -m ruff check src reproduce paper tests
+python -m ruff format --check src reproduce paper tests
+```
 
-The requirement files above are the environment contracts. Core installation has no tensor dependencies. The research extra is a convenience dependency range; exact native reproduction uses the recorded pins. Do not install a moving library branch to reproduce results.
+Bare pytest runs **light** tests. Put new tests in `tests/unit/` (no tensor
+packages), `tests/research/` (PyTorch), or `tests/reproduction/` (NumPy/XGBoost).
+Register top-level tests in `tests/suites.json`; unknown or stale registrations
+fail collection. `--suite all` requires all test dependencies.
 
-## Changes and checks
+- Tensor tests: install `requirements-research-tests.txt`; run `pytest --suite research`.
+- Reproduction: install `reproduce/requirements-core.txt`; run `pytest --suite reproduction`,
+  then `python reproduce/run.py verify` and `python reproduce/run.py replay`.
+- Paper: also install `reproduce/requirements-paper.txt`; run `python reproduce/run.py figures`,
+  `audit`, and `paper`.
+- Security: install `bandit pip-audit`; run `bandit -r src reproduce paper -ll` and `pip-audit`.
 
-1. Implement reusable code in `src/sp_lense/`. Keep frozen replay independent of new feature strategies.
-2. Add synthetic tests in `tests/unit/` (standard library only) or `tests/reproduction/` (numerical dependencies). Existing tensor tests are listed in `tests/suites.json`.
-3. Run the affected suite and `python -m ruff check src reproduce paper tests/conftest.py tests/unit tests/reproduction`.
-4. For replay changes, also run `python -O reproduce/run.py verify` and `python -O reproduce/run.py replay`. Corrupt-input checks must fail with a nonzero exit status even under optimization.
-5. Describe the behavior change and actual validation in the pull request. Do not claim new performance without a separately recorded experiment.
+Maintain reusable code in `src/sp_lense/`; the small extension example is
+`python -m sp_lense.feature_example` (requires the reproduction dependencies).
+Frozen replay stays separate in `reproduce/`. New modules, configs, docs and
+tests must be visible to Git without force-add. Keep longer guidance in the wiki.
 
-CI runs lightweight, synthetic tensor, and reproduction jobs separately. It does not load language-model weights. Tests import the installed package; internal runner scripts are outside the public test boundary.
+Release archives use committed HEAD, never uncommitted files. Run
+`python paper/package_release.py`; use `--overwrite` explicitly to replace an
+archive. Outputs must be ZIPs directly under ignored `release/`. The embedded
+manifest records the commit and content hashes. Commit generated paper changes
+before packaging them. ZIP byte identity is not promised.
 
-## Repository boundary
+Retained `development/` Python sources are **inspection-only historical code**,
+with assertions and caller-provided adapters; the quick start does not execute
+them. Historical snapshots: `646ebce54781c4e3e7c772f4a1bd57080daeb3f4`
+(pre-cleanup main), `20f2b6f9f9c08c5df814b5673aa7a30ec9b7172f`
+(development/paper preparation). They represent different research states.
 
-`src/` holds maintained reusable components; `reproduce/` holds supported replay and immutable classifier artifacts; `paper/` holds the manuscript, figures, and traceable numerical sources. The retained `development/` files are final study evidence and original experiment sources, not general contribution entry points. The Qwen3.5-0.8B example configuration is for new experiments and is not a replacement for the paper's frozen protocol.
-
-Internal coordination, accounts, caches, dashboards, exploratory runs, and superseded copies stay ignored locally. Final model variants and Legacy/Simplified conditions are distinct scientific comparisons. Never regenerate frozen evidence in place. Use a new ignored output directory for new experiments.
+For the dated scope, audits and residual decisions, see [Security review](Security-Review).

@@ -10,3 +10,5 @@ SP Lense investigates shutdown-context detection and targeted steering in **Qwen
 - [Worked numerical example](Worked-Numerical-Example): steering explained with small vectors.
 
 [Repository](https://github.com/Farhad-Davaripour/sp_lense) · [Paper](https://github.com/Farhad-Davaripour/sp_lense/blob/main/paper/paper.pdf)
+
+- [Security and contributor review](Security-Review)

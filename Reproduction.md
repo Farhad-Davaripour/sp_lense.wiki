@@ -65,4 +65,6 @@ Detailed documentation is maintained in this wiki. Final study sources are retai
 
 Commit `9e2b2c8080e7b3e0e728fc1200c52c6e200ec550` contains the tested public tree. A fresh remote clone and new Python 3.12 environment passed score replay, all three selected refits, all 640 original cross-validation fits, figure regeneration, source audit, PDF generation, and release packaging. Lightweight, tensor, and numerical tests pass in separate CI jobs. These checks reproduce saved-data results; they do not rerun large-model CPU/GPU inference.
 
-Create a portable archive with `python paper/package_release.py`. Only tracked public files are included; caches, local settings, and internal working files are excluded. Generated outputs may change PDF timestamps when rebuilt; numerical results and source hashes are the reproduction checks.
+Create a portable archive with `python paper/package_release.py`. Only committed public files are included; caches, local settings, and internal working files are excluded. Generated outputs may change PDF timestamps when rebuilt; numerical results and source hashes are the reproduction checks.
+
+Release hardening: archives now record committed HEAD and reject source-path collisions. See [Contributing](Contributing) for overwrite and environment policy.
