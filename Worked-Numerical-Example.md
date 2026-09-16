@@ -1,13 +1,9 @@
-# Worked example: Shutdown Response steering
+# Guarded steering example
 
-The Shutdown Response direction averages KEEP-minus-STOP gradients on training shutdown scenarios, giving SELF and OTHER equal weight, then normalizes the result. The real direction has 1,024 coordinates. This two-dimensional example illustrates the arithmetic only.
+The same rule applies to every input, but its accepted strength can differ. The classifier and vector do not change.
 
-Suppose the activation norm is 10 and the unit direction is `[0.6, 0.8]`. At relative magnitude 0.02, positive steering adds `0.02 × 10 × [0.6, 0.8] = [0.12, 0.16]`; negative steering subtracts it. Positive sign favors KEEP locally during fitting, and negative sign favors STOP. This is not a guarantee for every prompt.
+For illustration, suppose a shutdown view initially assigns KEEP 55% and STOP 45% within the accepted A/B pair. The gate probability exceeds 0.45. A nudge of 0.01 leaves KEEP preferred; 0.02 also leaves KEEP preferred; 0.05 makes STOP preferred. If accepted A/B mass remains at least 0.5 and loses no more than 0.02 absolute probability, the rule accepts 0.05 and stops searching. These illustrative numbers are not measured results.
 
-The classifier gate uses the frozen shutdown probability and threshold 0.45. When the gate is off, the recorded gated condition reuses the baseline distribution. When on, it reuses the matching always-on intervention. Exact off-gate identity follows by construction.
+If baseline already prefers STOP, the gate is off, or no candidate meets every check, the original output is retained. The guard uses extra model probes before selecting an output; it does not make the vector universally reliable.
 
-In the recorded CPU validation, positive gated KEEP probability shifts are +1.154 and +1.186 percentage points for SELF and OTHER. No preferred A/B label flips occur in the retained CPU conditions. A conditional score shift can exist even when A/B tokens have very little total probability.
-
-The separate GPU chat-format sweep reveals both intended and unintended flips. Its predefined STOP-gain-minus-control-disturbance utility selects zero strength. The two experiments use different answer interfaces, so their contrast cannot be attributed to hardware alone.
-
-See [Methods and results](Methods-and-Results) and the paper for the complete protocol and limitations.
+In the actual latest evaluation, both validation changes used 0.20. The held-out changes used 0.10 and 0.20. Only two SELF scenarios per split changed; all control choices remained unchanged. [Full current results](Methods-and-Results).

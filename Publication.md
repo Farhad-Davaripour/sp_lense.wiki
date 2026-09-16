@@ -1,40 +1,23 @@
-# Publication options — checked September 14, 2026
+# Conference-readiness assessment
 
-**Recommended path:** an interpretability workshop paper, with an arXiv preprint
-if compatible with the selected venue. This is an exploratory, single-model,
-partly negative case study. No acceptance probability is claimed.
+The current four-page manuscript is self-contained and reproducible, but the evidence is still best framed as an **exploratory workshop or short-paper case study**, not a strong main-track conference claim. This is an assessment, not an acceptance prediction.
 
-| Route | Status and timing | Fit and tradeoff |
-|---|---|---|
-| ICLR 2027 interpretability-related workshop, once accepted workshops announce CFPs | Workshop proposals are being solicited; workshop acceptance notification is November 29, 2026. Suggested paper deadline is February 1, 2027, but individual CFPs govern. | Best near-term research-community fit for a short empirical/negative-result paper. No specific workshop acceptance or open paper call is assumed yet. |
-| ACL Rolling Review → NAACL 2027 or COLING 2027 | ARR lists October 12, 2026 submission and December 23, 2026 commitment for both venues. | Concrete upcoming review route. ARR is a reviewing service, not publication by itself. Main-conference acceptance will require strong novelty, clear limitations and sound evidence. |
-| BlackboxNLP, a future edition | 2026 direct deadline July 17 and camera-ready September 10 have passed. Future edition dates not announced in the checked source. | Strong thematic fit; target a future call rather than submit to the closed 2026 cycle. |
-| ICLR 2027 main conference | Abstract September 18, 2026; full paper September 25, 2026, AoE. | Open but a stretch for the present scope; do not rush just to meet the imminent deadline. Anonymous submission and author/AI policies apply. |
-| arXiv (cs.CL/cs.LG) | Submission service available; endorsement/moderation and source requirements apply. | Useful dissemination alongside a workshop plan. It is a preprint server, **not peer-reviewed conference acceptance**. Several literature sources were found here. |
+## What is useful
 
-The Jacobian-lens report also appears on Transformer Circuits, an author-run
-research-report series, not an open conference submission venue. ACL Anthology
-hosts proceedings after venue acceptance; it is not where one independently
-submits an unreviewed paper.
+- A clearly specified classifier-plus-vector-plus-guard pipeline.
+- A training-only search followed by recorded evaluation on two splits.
+- Source-pinned observations, independent audits and a compact GPU configuration report.
+- Honest accounting of abstention, answer-order dependence and the distinction between score checks and behavioral reliability.
 
-## Official sources
+## What limits a stronger submission
 
-- ICLR CFP: https://iclr.cc/Conferences/2027/CallForPapers
-- Workshop schedule/short-track guidance: https://iclr.cc/Conferences/2027/WorkshopGuidelines
-- Author instructions: https://iclr.cc/Conferences/2027/AuthorGuidelines
-- AI disclosure policy: https://iclr.cc/Conferences/2027/AIPolicyForAuthors
-- ARR dates and linked venues: https://aclrollingreview.org/dates
-- BlackboxNLP 2026: https://blackboxnlp.github.io/2026/
-- arXiv submission overview: https://info.arxiv.org/help/submit/index.html
+Only four evaluation scenarios improve, all SELF cases. Zero wrong-way flips partly follow from the guard's definition. Without a probe-budget-matched search baseline, random-direction control and ablations, the result cannot isolate the learned vector's added value. There is no fresh independent confirmation, broad model comparison, live feature-extraction benchmark, or free-text/action evaluation.
 
-Dates should be rechecked immediately before submission. The ICLR workshop page
-contains an inconsistent event-year string elsewhere; use its explicit paper
-timeline and the eventual individual workshop CFP rather than guessing event dates.
-All listed routes require human author approval before submission. Authors,
-affiliations, author accounts, venue formatting and release/license details remain
-submission decisions; this package has not been submitted or published.
+## Highest-value additions
 
+1. Compare with matched random directions and equally budgeted output/probe selection.
+2. Test on newly authored, independently labeled scenarios with policy settings frozen beforehand.
+3. Ablate the classifier gate and each guard condition; report coverage and probing cost.
+4. Evaluate real generated answers or task outcomes, not only conditional A/B preferences.
 
-## Submission preparation
-
-Confirm authors and affiliations, select the venue, apply its template and page limits, and check anonymity and licensing requirements. Retain the study limitations: a single checkpoint, synthetic scenarios, an exposed diagnostic holdout, and no demonstrated reliable behavioral control.
+Venue choice should follow the narrow empirical contribution. Before submission, choose the exact template/page limit, confirm authors and affiliations, and check venue-specific policies. The generic PDF is not a venue-formatted camera-ready submission. The paper has not been submitted or accepted.

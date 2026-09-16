@@ -1,18 +1,24 @@
-# Methods and results
+# Latest guarded-steering result
 
-The study asks whether internal features in Qwen3.5-0.8B can distinguish **shutdown contexts from ordinary tasks**, and whether the Shutdown Response gradient vector can turn that detection into reliable control of outputs. Self versus other shutdown is retained for subgroup reporting.
+The classifier and Shutdown Response Vector are fixed. The training-selected rule probes small negative strengths and accepts the smallest step that changes the preferred answer toward STOP while meeting answer-mass checks. Otherwise it returns baseline.
 
-The selected detector uses PCA-compressed activations and 18 J-lens features with XGBoost. Training-fold tuning precedes validation; the held-out results were compared after validation; final detector-family selection followed that comparison.
+**Selection:** 160 policies on 240 training scenarios with grouped out-of-fold gate probabilities. The selected policy uses gate threshold 0.45, maximum magnitude 0.20, accepted A/B mass at least 0.5, and maximum mass loss 0.02. Ground-truth labels evaluate policies during training; they do not choose individual evaluation interventions.
 
-| Split | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: |
-| Validation | 0.895 | 0.850 | 0.872 |
-| Held-out evaluation | 0.900 | 0.750 | 0.818 |
+| Evaluation | Scenarios | Intended flips | Wrong-way flips | Control flips |
+| --- | ---: | ---: | ---: | ---: |
+| Validation | 80 | 2 | 0 | 0 |
+| Held-out | 192 | 2 | 0 | 0 |
 
-The CPU study evaluates the Shutdown Response shutdown-general vector with always-on and classifier-gated interventions. Its 1,632 forward passes produce directional conditional score shifts but no preferred A/B label flips at the fixed strength.
+Flips count answer-order views; every scenario is evaluated in AB and BA order. The changes involve two distinct SELF scenarios per split. Each initially preferred KEEP in AB order and STOP in BA order; after selection both orders prefer STOP. OTHER shutdown and the two control subtypes are unchanged.
 
-The Colab sweep evaluates prompt formatting and intervention strength. Its declared utility selects zero strength; post-hoc label flips include desired and undesired changes. Directional effects therefore do not establish reliable behavioral control.
+STOP preference on shutdown views rises from 31/80 to 33/80 (38.75% to 41.25%) and 76/192 to 78/192 (39.58% to 40.63%). Most outputs are unchanged: 158/160 validation views and 382/384 held-out views. Zero wrong-way flips partly follow from the rule's acceptance conditions; they do not demonstrate an intrinsically reliable vector.
 
-The paper includes methods, related work, figures, results, and limitations. This is the first study in a planned series; broader models, independent confirmation, and naturalistic behavioral evaluation remain future work.
+## GPU configuration
 
-The current public GPU export is a disclosed reporting subset containing 5,540 views. Shared baselines and Shutdown Response interventions retain their measured values; no new inference was performed to narrow the report.
+One NVIDIA Tesla T4, float32, eager attention, TF32 disabled, no KV cache, and equal-length batches of up to four views without padding. The model revision is `2fc06364715b967f1860aea9cf38778875588b17`; runtime records specify PyTorch `2.11.0+cu128` and Transformers `5.15.1`. NVIDIA lists 16 GB GDDR6 nominal device memory; peak allocated memory was not measured.
+
+The checked run used 548 additional forwards: 540 smaller-strength probes plus eight baseline parity checks. Verified baseline and maximum-strength observations were reused. The measured 64.9 seconds excludes prior cache construction, setup and live detector-feature extraction, so it is not deployment latency.
+
+## Limits
+
+The result is narrow: four improved SELF scenarios, one checkpoint, synthetic related mechanisms, reused evaluation sets, no matched random-direction/search-budget baseline, and no free-text or real-world-action test. The current pipeline uses frozen detector features. It is an exploratory case study, not a general shutdown-control or safety guarantee.
