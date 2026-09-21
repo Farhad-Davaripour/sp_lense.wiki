@@ -16,3 +16,5 @@ This is the first study in a planned series. The scientific report covers the la
 [Repository layout and file guide](Repository-Layout)
 
 [Study branches, reproduction tags and release packages](Study-Snapshots)
+
+[Research 2: LoRA teacher, Jev gating and adaptive activation steering](Research-2)

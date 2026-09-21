@@ -5,7 +5,7 @@ Each completed study has its own branch and versioned annotated reproduction tag
 | Study | Branch | Reproduction tag | Status |
 | --- | --- | --- | --- |
 | 01: Guarded shutdown steering, Qwen3.5-0.8B | `study/01-guarded-shutdown` | `study-01-v1.0.0` | Completed snapshot |
-| 02: Next study | `study/02-next-study` | Not released | Working branch, initially based on Study 01 |
+| 02: Teacher-guided activation steering | `study/02-next-study` | Not released | Reproducible exploratory results; see [Research 2](Research-2) |
 
 ## Study 01 release
 
@@ -37,4 +37,4 @@ python -m sp_lense.reproduction audit
 
 The same commands work after extracting the release ZIP. See [Reproduction](Reproduction) for refitting, original tuning, policy search and GPU execution. Cached reproduction does not recapture detector features from raw text.
 
-For corrections, make an issue-linked feature branch, submit a PR, and publish a new tag such as `study-01-v1.0.1`. Preserve the original tag and package. For future studies, use separate branches and their own release tags. Do not describe the unreleased Study 02 branch as having new results yet.
+For corrections, make an issue-linked feature branch, submit a PR, and publish a new tag such as `study-01-v1.0.1`. Preserve the original tag and package. For future studies, use separate branches and their own release tags. Study 02 now contains recorded pilot results; its branch is still active and has no release tag.
