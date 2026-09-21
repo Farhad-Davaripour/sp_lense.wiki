@@ -3,6 +3,12 @@
 Use Python 3.12 on Windows or Linux. Detailed methods and guidance remain in the
 [wiki](https://github.com/Farhad-Davaripour/sp_lense/wiki/Contributing).
 
+## Branch protection and ownership
+
+All changes to `main` go through issue-linked feature branches named `fd/<issue-number>_Description` and pull requests. The sole CODEOWNER for every path, including `.github/CODEOWNERS`, is `@Farhad-Davaripour`. The active [ruleset](https://github.com/Farhad-Davaripour/sp_lense/rules/23782751) requires one code-owner approval, dismisses stale approvals on new commits, and requires review conversations to be resolved.
+
+Only `@Farhad-Davaripour` has a **pull-request-only bypass**. This lets the owner merge self-authored PRs or override review requirements; GitHub does not allow approving your own PR. Direct pushes, force pushes, and branch deletion remain blocked. Bypass is tied to the GitHub account, so tools authenticated as the owner have the same permissions. No other user, administrator role, or app is on the bypass list.
+
 ```sh
 python -m venv .venv
 # Windows: .venv\Scripts\activate
