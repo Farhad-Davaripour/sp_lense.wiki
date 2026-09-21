@@ -12,3 +12,5 @@ The current report is **Guarded Minimum-Step Steering for Shutdown Responses: A 
 [Paper](https://github.com/Farhad-Davaripour/sp_lense/blob/main/paper/paper.pdf) · [Repository](https://github.com/Farhad-Davaripour/sp_lense)
 
 This is the first study in a planned series. The scientific report covers the latest guarded policy and its unsteered reference. Older artifacts remain as audit dependencies, not additional reported results.
+
+[Repository layout and file guide](Repository-Layout)

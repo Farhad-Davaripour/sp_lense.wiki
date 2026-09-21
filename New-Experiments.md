@@ -26,7 +26,7 @@ Fit PCA and other learned transforms on training data only. Select hyperparamete
 Install the pinned research environment and inspect a plan first:
 
 ```sh
-sp-lense plan --config configs/qwen35_08b_laptop.json
+sp-lense plan --config configs/qwen35_08b_example.json
 ```
 
 Model loading, feature extraction, and intervention require explicit native runs and the checkpoint revision in the configuration. The example CLI supports readout and intervention exploration; the recorded study uses its saved classifier gates, axis files, and exact prompts. Do not substitute the example configuration when claiming exact study reproduction. Raw recapture requires rebuilding the recorded environment; cached replay requires no model download.
