@@ -15,7 +15,7 @@ Start with the [paper](https://github.com/Farhad-Davaripour/sp_lense/blob/main/p
 | `study/guarded_steering/` | Final results | `RESULT.json` summarizes the outcomes; `validation.jsonl` and `holdout.jsonl` contain final decisions; `probes.jsonl` contains GPU candidate outputs; `RULE_FREEZE.json` records policy selection |
 | `study/baseline_scores/` | Reference observations reused by the final policy | Unsteered, maximum-strength, and gated scores; detector probabilities; runtime and input pins |
 | `study/policy_training/` | Training-only rule comparison | `observations.jsonl`, containing the 5,280 archived training views |
-| `study/steering_vector/` | Fixed intervention direction | `vector.json`, paired gradient-fitting records, and the original `fit.py` source |
+| `study/steering_vector/` | Fixed intervention direction | `vector.json`, paired gradient-fitting records, with original fitting source at `src/sp_lense/steering/recorded_vector_fit.py` |
 
 `SHA256.json` manifests protect original run files. `SOURCE_PINS.json` and `INPUT_PINS.json` identify dependencies. Runtime files record the device and software. These metadata files are preserved as recorded rather than rewritten to hide historical names.
 
@@ -23,9 +23,9 @@ Start with the [paper](https://github.com/Farhad-Davaripour/sp_lense/blob/main/p
 
 `reproduce/artifacts/` contains portable numerical features, row IDs, expected scores and trained classifiers. `models/pca_jacobian/` is the selected PCA32 + 18 raw Jacobian-lens model. `pca_only/` and `engineered/` are scientifically distinct comparisons, not superseded copies; they remain so the classifier-selection experiments can be replayed.
 
-`reproduce/run.py` is the supported offline entry point. The payload builders and `gpu_steering.ipynb` support new GPU execution in a separate output directory. `src/sp_lense/` contains the reusable package, while `tests/` checks interfaces, integrity and reproduction.
+`sp-lense-reproduce` is the supported offline entry point. The payload builders and `gpu_steering.ipynb` support new GPU execution in a separate output directory. `src/sp_lense/reproduction/` implements replay, refit/tuning, audits and payload builders. `src/sp_lense/steering/` contains the policy and GPU runners. `src/sp_lense/reporting/` builds tables, verifies the publication and packages releases. Other `src/sp_lense/` modules support the native example workflow. Tests remain under `tests/`.
 
-`paper/` contains the author-approved PDF and Word source. Its supporting scripts reconstruct the final manuscript’s two tables; they do not regenerate or overwrite the approved manuscript. Documentation is maintained in this wiki.
+`paper/` contains the author-approved PDF and Word source. The `src/sp_lense/reporting/` package reconstructs the final manuscript’s two tables; they do not regenerate or overwrite the approved manuscript. Documentation is maintained in this wiki.
 
 ## What was removed
 
