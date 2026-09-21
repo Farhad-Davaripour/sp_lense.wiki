@@ -1,36 +1,22 @@
-# New experiments
+# GPU execution and future experiments
 
-The public study targets **Qwen3.5-0.8B**. Keep new experiments separate from the frozen evidence used by the paper.
+The released study targets Qwen3.5-0.8B. The generic lens-fitting/exploration CLI and example prompts have been retired; they were not the final-paper workflow. Keep new measurements separate from the immutable study records.
 
-## Add a feature strategy
+## Re-execute the recorded steering workflow
 
-`sp_lense.feature_strategies.build_features` is the maintained extension point. Its inputs are PCA scores `(n, k)`, layer-major J-lens scores `(n, 18)` (three layers, six concepts), and activation norms `(n,)` or `(n, 1)`. It returns a finite `(n, d)` array in the original row order and performs no fitting.
-
-```python
-import numpy as np
-from sp_lense.feature_strategies import build_features
-
-pca = np.array([[1., 2.], [3., 4.]])
-jlens = np.arange(36.).reshape(2, 18)
-norms = np.array([10., 20.])
-x = build_features("centered_jlens_norm", pca, jlens, norms)
-print(x.shape)  # (2, 21)
-```
-
-To add a strategy, introduce a named branch in `build_features` and a synthetic test under `tests/reproduction/`. Test row order, output shape, expected transformations, and invalid inputs. The centering example is tested for invariance to per-layer offsets. This API is for new experiments; it does not silently change the paper's historical feature transformations.
-
-Fit PCA and other learned transforms on training data only. Select hyperparameters and thresholds using training folds/validation, freeze the choice, and evaluate a fresh holdout once. The published exposed holdout must not be reused as independent confirmation.
-
-## Native experiments
-
-Install the pinned research environment and inspect a plan first:
+After installing the repository and `reproduce/requirements-core.txt`, create the input archives:
 
 ```sh
-sp-lense plan --config configs/qwen35_08b_example.json
+sp-lense-reproduce baseline-payload
+sp-lense-reproduce policy-payload
 ```
 
-Model loading, feature extraction, and intervention require explicit native runs and the checkpoint revision in the configuration. The example CLI supports readout and intervention exploration; the recorded study uses its saved classifier gates, axis files, and exact prompts. Do not substitute the example configuration when claiming exact study reproduction. Raw recapture requires rebuilding the recorded environment; cached replay requires no model download.
+Use the [GPU notebook](https://github.com/Farhad-Davaripour/sp_lense/blob/main/reproduce/gpu_steering.ipynb) with the recorded model revision and software environment. Upload only the minimal archives, execute the baseline/gated and guarded-policy stages in fresh output directories, and download the results before the runtime ends. The source exports recover the original standalone GPU scripts and verify their hashes. Exporting inputs does not itself execute the model.
 
-## Local settings
+The notebook uses saved detector features and the existing Shutdown Response Vector. Re-extracting detector features or fitting a new vector is separate research work; the historical gradient fitter needs a caller-provided native adapter and is not a supported standalone entry point.
 
-`.env.example` lists optional device, output-directory, and Hugging Face cache settings. Copy it to `.env` and load it using your shell or environment manager; the CLI reads environment variables and does not automatically parse `.env`. Do not commit credentials. Scientific parameters remain in versioned configurations and frozen artifacts.
+## Extend the study
+
+Implement experiment code in the appropriate `src/sp_lense/` package and tests under `tests/unit/` or `tests/reproduction/`. Keep original labels, observations, and source hashes intact. Fit learned feature transforms only on training data; freeze model/policy choices before evaluating a fresh holdout. The released evaluation sets must not be presented as new independent confirmation.
+
+Use `.env.example` for the optional `SP_LENSE_REPO` checkout path. Scientific settings belong in reviewed configuration or recorded metadata; credentials must stay out of Git. See [Reproduction](Reproduction) for cached replay, classifier refit/tuning and final-paper audits.

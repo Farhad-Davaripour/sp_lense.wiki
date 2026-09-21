@@ -3,11 +3,13 @@
 Use Python 3.12 on Windows or Linux. Detailed methods and guidance remain in the
 [wiki](https://github.com/Farhad-Davaripour/sp_lense/wiki/Contributing).
 
-## Branch protection and ownership
-
-All changes to `main` go through issue-linked feature branches named `fd/<issue-number>_Description` and pull requests. The sole CODEOWNER for every path, including `.github/CODEOWNERS`, is `@Farhad-Davaripour`. The active [ruleset](https://github.com/Farhad-Davaripour/sp_lense/rules/23782751) requires one code-owner approval, dismisses stale approvals on new commits, and requires review conversations to be resolved.
-
-Only `@Farhad-Davaripour` has a **pull-request-only bypass**. This lets the owner merge self-authored PRs or override review requirements; GitHub does not allow approving your own PR. Direct pushes, force pushes, and branch deletion remain blocked. Bypass is tied to the GitHub account, so tools authenticated as the owner have the same permissions. No other user, administrator role, or app is on the bypass list.
+Submit changes through an issue-linked `fd/<issue-number>_Description` branch and
+a pull request to `main`. All paths are owned by `@Farhad-Davaripour`; their
+approval is required, and new commits dismiss previous approvals. Direct pushes,
+force pushes, and deletion of `main` are blocked. The repository owner retains
+a pull-request-only bypass, allowing them to merge their own PRs or override
+review requirements. GitHub does not permit authors to approve their own PRs;
+the owner's explicit bypass merge is the exception to the review requirement.
 
 ```sh
 python -m venv .venv
@@ -21,20 +23,17 @@ python -m ruff format --check src tests
 ```
 
 Bare pytest runs **light** tests. Put new tests in `tests/unit/` (no tensor
-packages), `tests/research/` (PyTorch), or `tests/reproduction/` (NumPy/XGBoost).
-Register top-level tests in `tests/suites.json`; unknown or stale registrations
-fail collection. `--suite all` requires all test dependencies.
+packages), `tests/reproduction/` (NumPy/XGBoost).
+Tests outside these directories fail collection. `--suite all` requires all test dependencies.
 
-- Tensor tests: install `requirements-research-tests.txt`; run `pytest --suite research`.
 - Reproduction: install `reproduce/requirements-core.txt`; run `pytest --suite reproduction`,
   then `python -m sp_lense.reproduction verify` and `python -m sp_lense.reproduction replay`.
-- Paper: also install `reproduce/requirements-paper.txt`; run `python -m sp_lense.reproduction tables`,
+- Paper: no additional dependencies; run `python -m sp_lense.reproduction tables`,
   `audit`, and `paper`.
 - Security: install `bandit pip-audit`; run `bandit -r src -ll` and `pip-audit`.
 
-Maintain reusable code in `src/sp_lense/`; the small extension example is
-`python -m sp_lense.feature_example` (requires the reproduction dependencies).
-Frozen replay stays separate in `reproduce/`. New modules, configs, docs and
+Maintain reusable code in the reproduction, steering, and reporting packages
+under `src/sp_lense/`. Saved replay inputs stay in `reproduce/`. New modules, configs, docs and
 tests must be visible to Git without force-add. Keep longer guidance in the wiki.
 
 Release archives use committed HEAD, never uncommitted files. Run
@@ -43,4 +42,12 @@ archive. Outputs must be ZIPs directly under ignored `release/`. The embedded
 manifest records the commit and content hashes. Commit generated paper changes
 before packaging them. ZIP byte identity is not promised.
 
-The original vector-fitting source is retained for inspection at `src/sp_lense/steering/recorded_vector_fit.py`; it requires a caller-provided native adapter and is not run by the quick start. Historical files removed from the current tree remain available at the source commit in `reproduce/layout_manifest.json`.
+`src/sp_lense/steering/recorded_vector_fit.py` preserves the original gradient-fitting source for
+inspection; it requires a caller-provided native model adapter. The quick start
+does not execute it. `reproduce/layout_manifest.json` records original paths,
+checksums, and the pre-reorganization commit. Historical development files remain
+available in Git history, outside the current reproducible study layout.
+
+## Protected main branch
+
+The active [ruleset](https://github.com/Farhad-Davaripour/sp_lense/rules/23782751) permits only @Farhad-Davaripour to bypass reviews through a PR. Credentials acting as that account have the same permissions. No direct or force pushes to main are permitted.
