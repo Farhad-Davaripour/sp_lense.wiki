@@ -1,6 +1,6 @@
 # Conference-readiness assessment
 
-The current four-page manuscript is self-contained and reproducible, but the evidence is still best framed as an **exploratory workshop or short-paper case study**, not a strong main-track conference claim. This is an assessment, not an acceptance prediction.
+The current publication is the author-approved ten-page revision 14 ([PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/main/paper/paper.pdf), [Word source](https://github.com/Farhad-Davaripour/sp_lense/blob/main/paper/manuscript.docx)). It replaces the previous generated manuscript. The evidence is still best framed as an **exploratory workshop or short-paper case study**, not a strong main-track conference claim. This is an assessment, not an acceptance prediction.
 
 ## What is useful
 

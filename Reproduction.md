@@ -18,7 +18,7 @@ python reproduce/run.py figures
 python reproduce/run.py paper
 ```
 
-These commands reconstruct the final policy decisions, verify the committed reporting data, and rebuild two charts and the paper. They do not load model weights or run new inference. Tables/figures report only the guarded policy and its unsteered reference. The source manifest binds every consumed data file and executed policy source.
+These commands reconstruct the final policy decisions, verify the committed reporting data, regenerate two supplementary charts, and verify the approved publication files. The paper command never rebuilds or overwrites the manuscript. They do not load model weights or run new inference. The supplementary charts report the guarded policy and its unsteered reference. Automated checks verify record-derived metrics and file integrity, not every prose claim or literature citation. The source manifest binds every consumed data file and executed policy source.
 
 ## Artifact map
 
@@ -27,7 +27,10 @@ These commands reconstruct the final policy decisions, verify the committed repo
 - `reproduce/search_steering_rules.py`: the 160-policy training search.
 - `reproduce/audit_steering_policy.py`: independent reconstruction of 544 final decisions.
 - `paper/latest_results.py`: reported counts and scenario subgroups.
-- `paper/build_figures.py`, `paper/build_paper.py`: current presentation.
+- `paper/paper.pdf`: author-approved final revision 14, preserved exactly as supplied.
+- `paper/manuscript.docx`: matching author-supplied editable source.
+- `paper/publication.json`, `paper/verify_publication.py`: SHA-256 checks for both publication files.
+- `paper/build_figures.py`: supplementary charts from the saved observations.
 
 Archived upstream files are dependencies, not separately reported scientific experiments. Do not delete or rewrite them to change a displayed result. Hashes establish integrity relative to the reviewed repository, not authenticity of arbitrary third-party files.
 
@@ -38,3 +41,7 @@ The [GPU notebook](https://github.com/Farhad-Davaripour/sp_lense/blob/main/repro
 The final experiment reuses detector features and selected GPU observations; reproducing all upstream feature extraction from raw text is a separate workflow. New inference is optional and may cost compute. The recorded T4 time must not be presented as live end-to-end latency.
 
 Package committed public files with `python paper/package_release.py`. A source commit and content manifest are embedded. Uncommitted edits are not released; existing output requires explicit `--overwrite`. See [Contributing](Contributing) for test-suite ownership and environment details.
+
+## Updating the manuscript
+
+Edit the Word source and export a new PDF for author approval. Replace both stable publication files together, update their hashes in `paper/publication.json`, and submit an issue-linked feature PR. The obsolete Markdown/LaTeX manuscript and PDF generator have been retired. The approved revision cites experiment snapshot `40aa6016c03c`; those underlying records are unchanged.
