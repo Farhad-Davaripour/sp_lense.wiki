@@ -3,7 +3,7 @@
 Use Python 3.12. Clone the repository and create a virtual environment:
 
 ```sh
-git clone --depth 1 https://github.com/Farhad-Davaripour/sp_lense.git
+git clone --branch study-01-v1.0.0 --depth 1 https://github.com/Farhad-Davaripour/sp_lense.git
 cd sp_lense
 python -m venv .venv
 ```
@@ -83,3 +83,5 @@ All implementation Python lives under `src/sp_lense/`. Run `python -m pip instal
 This reproduces the published numerical results from retained features and observations, including classifier refitting and selection. It is not a one-command raw-text-to-features reconstruction: native detector-feature recapture and the original gradient fitter require their recorded model environment and adapter. The preserved `recorded_vector_fit.py` is historical source for inspection, not a standalone supported runner. No source reorganization changes that scientific limitation.
 
 The unrelated native demonstration CLI, example inputs, optional PR checklist, and CPU-only research dependency sets have been removed. CI now covers the maintained light and reproduction suites, numerical paper audit, packaging and security checks. Dependency updates are manual; the optional Dependabot configuration and PR template have been removed. CI still runs dependency and security checks.
+
+For fixed versions and downloadable source/data bundles, see [Study Snapshots](Study-Snapshots).
