@@ -8,17 +8,17 @@ cd sp_lense
 python -m venv .venv
 ```
 
-Activate `.venv\Scripts\activate` on Windows or `source .venv/bin/activate` on Linux. Install the package and paper dependencies:
+Activate `.venv\Scripts\activate` on Windows or `source .venv/bin/activate` on Linux. Install the package (the table and integrity commands use only the Python standard library):
 
 ```sh
-python -m pip install -e . -r reproduce/requirements-paper.txt
+python -m pip install -e .
 python -O reproduce/run.py policy
 python -O reproduce/run.py audit
-python reproduce/run.py figures
+python reproduce/run.py tables
 python reproduce/run.py paper
 ```
 
-These commands reconstruct the final policy decisions, verify the committed reporting data, regenerate two supplementary charts, and verify the approved publication files. The paper command never rebuilds or overwrites the manuscript. They do not load model weights or run new inference. The supplementary charts report the guarded policy and its unsteered reference. Automated checks verify record-derived metrics and file integrity, not every prose claim or literature citation. The source manifest binds every consumed data file and executed policy source.
+These commands reconstruct the final policy decisions, verify the committed reporting data, regenerate the final paper’s two CSV tables, and verify the approved publication files. The paper command never rebuilds or overwrites the manuscript. They do not load model weights or run new inference. The table exports reproduce the GPU configuration and detector-to-steering breakdown in the approved PDF. Automated checks verify record-derived metrics and file integrity, not every prose claim or literature citation. The source manifest binds every consumed data file and executed policy source.
 
 ## Artifact map
 
@@ -30,11 +30,11 @@ These commands reconstruct the final policy decisions, verify the committed repo
 - `study/baseline_scores/`: cached unsteered/maximum-strength observations, detector outputs and their provenance, required by the policy audit.
 - `reproduce/search_steering_rules.py`: the 160-policy training search.
 - `reproduce/audit_steering_policy.py`: independent reconstruction of 544 final decisions.
-- `paper/latest_results.py`: reported counts and scenario subgroups.
+- `paper/results.py`: reported counts and scenario subgroups.
 - `paper/paper.pdf`: author-approved final revision 14, preserved exactly as supplied.
 - `paper/manuscript.docx`: matching author-supplied editable source.
 - `paper/publication.json`, `paper/verify_publication.py`: SHA-256 checks for both publication files.
-- `paper/build_figures.py`: supplementary charts from the saved observations.
+- `paper/build_tables.py`: CSV exports of the two tables in the approved manuscript.
 
 The baseline scores and training observations are dependencies, not separately reported scientific experiments. Redundant classifier exports and unused earlier evaluation/calibration records have been removed from the current tree and remain in Git history. Do not delete or rewrite them to change a displayed result. Hashes establish integrity relative to the reviewed repository, not authenticity of arbitrary third-party files.
 
@@ -57,3 +57,9 @@ See [Repository Layout](Repository-Layout) for a guided file map. `reproduce/lay
 `reproduce/layout.py` resolves those original paths for audit. The policy-search runner has exactly two updated path literals; its historical source checksum is verified after reversing those two documented substitutions. All other logic and the exact final 160-candidate ranking are unchanged and regression-tested. The publication PDF and Word file are unchanged.
 
 For classifier replay, refitting, and the original hyperparameter searches, install `reproduce/requirements-core.txt` and run `python reproduce/run.py replay`, `refit`, or `tune`. The previous `steering` command audited superseded reporting and has been retired. Use `policy` for the final result, `gated` for its reference-score dependencies, and `audit` for retained-file and reporting integrity.
+
+## Final manuscript supporting files
+
+The approved revision 14 PDF contains two tables and no figures. The superseded chart files and figure builder have been removed. `paper/data/table_1_runtime.csv` mirrors Table 1; `table_2_detector_to_steering.csv` mirrors Table 2; `results.json` contains their recomputed counts, detector precision/recall/F1, and supporting steering outcomes. `audit.json` is the verification receipt, while `source_manifest.json` pins the consumed experiment files and execution sources.
+
+`paper/results.py` counts detection once per scenario and steering once per answer-order view. An eligible shutdown view must have an active detector and initially prefer KEEP. SELF and OTHER remain separate; non-shutdown options are never relabeled KEEP/STOP. `paper/audit_results.py` checks the final paper’s reported denominators and outcomes, generated CSVs, source provenance, and publication-file hashes. This is a numerical audit, not a review of all prose claims or literature citations.

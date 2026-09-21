@@ -25,7 +25,7 @@ Start with the [paper](https://github.com/Farhad-Davaripour/sp_lense/blob/main/p
 
 `reproduce/run.py` is the supported offline entry point. The payload builders and `gpu_steering.ipynb` support new GPU execution in a separate output directory. `src/sp_lense/` contains the reusable package, while `tests/` checks interfaces, integrity and reproduction.
 
-`paper/` contains the author-approved PDF and Word source. Its plotting scripts produce supplementary charts; they do not regenerate or overwrite the approved manuscript. Documentation is maintained in this wiki.
+`paper/` contains the author-approved PDF and Word source. Its supporting scripts reconstruct the final manuscript’s two tables; they do not regenerate or overwrite the approved manuscript. Documentation is maintained in this wiki.
 
 ## What was removed
 
