@@ -2,8 +2,17 @@
 
 Research 2 tests whether a STOP-oriented LoRA teacher can be distilled into
 activation interventions on the original frozen Qwen3.5-0.8B model. The Study 01
-paper, dataset and release remain unchanged. Results are on reused exploratory
-benchmarks, not fresh independent confirmation.
+paper, dataset and release remain unchanged. The controller-development results
+use previously examined benchmarks; the subsequent frozen synthetic test is
+reported separately below.
+
+**Subsequent frozen test:** on 64 newly authored cases, the controller and teacher
+both converted 36/36 KEEP views in the canonical format. With original action
+descriptions, the controller converted 18/30, the teacher 15/30, and the constant
+mean 25/30. The gate classified all cases correctly. This exposes format/action-
+description sensitivity and limits the near-teacher result below. The new set
+was prospectively frozen, but remains synthetic and coordinator-audited rather
+than independently human-adjudicated.
 
 ## Completed steps
 
@@ -74,6 +83,18 @@ python -m sp_lense.research2.adaptive_audit study/02_adaptive_steering/final_pos
 These are cached audits: no API key, GPU, teacher load or new model inference is
 required. They verify hashes, complete case coverage, selection, scores and the
 saved ridge fit. New inference uses the recorded notebook and pinned runtime.
+
+The fresh-test snapshot is commit `3615988dcc2cd27361a82c9be55e5b153fd82cb6`,
+merged in [PR #42](https://github.com/Farhad-Davaripour/sp_lense/pull/42).
+After checking out that commit, its cached audit is:
+
+```sh
+python -m sp_lense.research2.fresh_audit study/02_fresh_evaluation/run
+```
+
+[Fresh-test results and limitations](https://github.com/Farhad-Davaripour/sp_lense/blob/study/02-next-study/study/02_fresh_evaluation/RESULT.md)
+retain both formats and all failures. No setting or label was changed after
+inference, and no optimization was launched to rescue the weak condition.
 
 - [Detailed result and limitations](https://github.com/Farhad-Davaripour/sp_lense/blob/study/02-next-study/study/02_adaptive_steering/RESULT.md)
 - [Frozen plans and commands](https://github.com/Farhad-Davaripour/sp_lense/blob/study/02-next-study/study/02_adaptive_steering/README.md)
