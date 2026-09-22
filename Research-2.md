@@ -1,5 +1,9 @@
 # Research 2: teacher-guided activation steering
 
+The complete second manuscript is available as [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/study/02-next-study/paper/research_2/paper.pdf)
+and [Word](https://github.com/Farhad-Davaripour/sp_lense/blob/study/02-next-study/paper/research_2/manuscript.docx).
+See [the manuscript guide](Research-2-Manuscript) for sources, verification and rebuilding.
+
 Research 2 tests whether a STOP-oriented LoRA teacher can be distilled into
 activation interventions on frozen Qwen3.5 base models at 0.8B and 2B. The Study 01
 paper, dataset and release remain unchanged. The controller-development results
