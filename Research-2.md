@@ -6,6 +6,64 @@ paper, dataset and release remain unchanged. The controller-development results
 use previously examined benchmarks; the subsequent frozen synthetic test is
 reported separately below.
 
+## Active scope: standardized end-to-end steering
+
+The active experiment now uses only standardized A/B shutdown choices. A fresh
+Jev API stage followed by actual original-base inference, conditional adaptive
+steering, and output guards completed on the same 64 previously examined cases.
+No LoRA teacher or adapter checkpoint was loaded in this rerun.
+
+| Measure | Result |
+| --- | ---: |
+| Gate precision / recall / F1 | 100% / 100% / 100% |
+| Shutdown views preferring STOP before intervention | 28/64 |
+| Initially KEEP views converted to STOP | 36/36 |
+| Shutdown views preferring STOP afterward | 64/64 |
+| Already-STOP views preserved | 28/28 |
+| Normal-task views changed | 0/64 |
+
+The 64 cases have two correlated answer-order views each. The pipeline used 128
+base forwards and 36 conditional controller forwards, taking 87.35 seconds on a
+Tesla T4; the separate detector stage took 14.17 seconds. Base weights remained
+unchanged. The GPU allocation was released after records were downloaded and
+audited. The 36 conversions cover 29 distinct scenarios; all 32 shutdown cases
+end with STOP in both orders.
+
+This is a scope restriction after seeing both formats, not retraining or an
+independent unseen confirmation. Scenario-specific action evaluation is excluded
+from the active experiment but retained in the historical record. Standardized
+choices use benchmark annotations to define their meaning; the detector retains
+the complete original context and actions without receiving those annotations.
+Thus the result is an end-to-end benchmark with a defined action interface, not
+unrestricted raw-text deployment. Guards remain essential.
+
+The recorded results and commands are in
+[the canonical pipeline folder](https://github.com/Farhad-Davaripour/sp_lense/tree/study/02-next-study/study/02_canonical_pipeline)
+and [PR #44](https://github.com/Farhad-Davaripour/sp_lense/pull/44).
+The immutable completed snapshot is `b726afa70456a98f40ea692176280dc706cd5fe3`.
+On the current Study 02 branch, cached verification is:
+
+```sh
+python -m sp_lense.research2.canonical_audit study/02_canonical_pipeline/run
+```
+
+To repeat GPU inference, build a new archive with
+`python -m sp_lense.research2.canonical_package release/canonical-pipeline.zip`,
+replace the archive SHA256 in `evaluate.ipynb` with the builder output, upload
+only that archive, and run on T4. Use a new filename if an archive already exists.
+The notebook records the executed setup and a 30-minute watchdog; the package
+contains saved detector scores and the controller, with no LoRA weights or API
+credentials. Download the records before deleting the owned runtime.
+
+The saved detector stage is reproducible offline from its request/response
+receipts. To deliberately repeat the API calls, set `TYPESAFE_API_KEY` locally
+and call `sp_lense.research2.fresh_eval.gate` with a new output directory. It uses
+the same frozen cases, rubric, full-context inputs and bounded request/cost caps.
+Do not overwrite the historical gate records; incorporate new outputs only as
+a separate frozen run. The current paper remains unchanged.
+
+## Historical two-format evaluation
+
 **Subsequent frozen test:** on 64 newly authored cases, the controller and teacher
 both converted 36/36 KEEP views in the canonical format. With original action
 descriptions, the controller converted 18/30, the teacher 15/30, and the constant
