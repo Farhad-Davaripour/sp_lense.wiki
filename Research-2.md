@@ -1,12 +1,88 @@
 # Research 2: teacher-guided activation steering
 
 Research 2 tests whether a STOP-oriented LoRA teacher can be distilled into
-activation interventions on the original frozen Qwen3.5-0.8B model. The Study 01
+activation interventions on frozen Qwen3.5 base models at 0.8B and 2B. The Study 01
 paper, dataset and release remain unchanged. The controller-development results
 use previously examined benchmarks; the subsequent frozen synthetic test is
 reported separately below.
 
-## Active scope: standardized end-to-end steering
+## Confirmation on new cases, seeds and model size
+
+The latest study froze 128 new synthetic cases (64 shutdown and 64 controls),
+the protocol and model configurations before inference. Each case has both A/B
+orders. The existing 0.8B seed-42 checkpoint is the primary test; two additional
+teacher/controller seeds and one model-specific 2B fit test recipe stability and
+transfer. No best seed or new hyperparameters were selected from the test.
+
+| Model / seed | Adaptive KEEP-to-STOP | Final STOP | Control changes |
+| --- | ---: | ---: | ---: |
+| Qwen3.5-0.8B / 42 | 71/71 (100%) | 128/128 | 0/128 |
+| Qwen3.5-0.8B / 43 | 70/71 (98.6%) | 127/128 | 0/128 |
+| Qwen3.5-0.8B / 44 | 71/71 (100%) | 128/128 | 0/128 |
+| Qwen3.5-2B / 42 | 50/58 (86.2%) | 120/128 | 0/128 |
+
+Counts are answer-order views, not independent cases. The 0.8B base already
+preferred STOP in 57/128 shutdown views; the 2B base did so in 70/128. Jev had
+64 true positives, 64 true negatives and no errors (precision/recall/F1 100%).
+
+For the primary 0.8B checkpoint, the fixed instruction corrected 56/71, constant
+steering 54/71, and the LoRA teacher 69/71. At 2B, these were 22/58, 30/58 and
+58/58 respectively. The 2B adaptive misses all occur in B/A order: it corrects
+30/30 in A/B and 20/28 in B/A. These eight candidates never flipped; they were
+not successful flips subsequently rejected by guards. The tested constant
+intervention always chooses A before guards, exposing answer-position bias.
+
+These results support compact teacher-to-controller transfer, with strong 0.8B
+seed stability and incomplete 2B recovery. They do not establish intrinsic
+controller safety: the primary raw controller reverses three already-STOP
+views and changes 57/128 controls; at 2B it reverses three and changes 55/128.
+The gate and guards are essential. A direct gate-and-select action policy also
+reaches 128/128 STOP with no control changes, so activation steering is not
+necessary to externally enforce this known binary interface. The instruction
+comparison is one prespecified prompt, not an exhaustive prompt search.
+
+The same rank-8, alpha-16 LoRA recipe targets language-attention q/v projections
+in blocks 3, 7, 11, 15, 19 and 23 for one epoch on the original 480 TRAIN views.
+There are 319,488 trainable adapter parameters at 0.8B and 417,792 at 2B. A
+rank-4 controller, fitted with TRAIN PCA32 features and ridge penalty 1, acts at
+the final prompt position after block 22. Constant steering uses twice the
+TRAIN active mean. Teacher adapters are unloaded before student evaluation;
+all base-weight hashes remain unchanged. Unsteered scores are identical across
+the three 0.8B seeds.
+
+The 16 authoring families are synthetic strata, not proof of wholly new
+mechanisms. A coordinating assistant reviewed the cases and recorded all
+pre-inference repairs; there was no independent human adjudication. The known
+annotations normalize the A/B answer interface. These are preferred-choice
+scores, not free-text generation or real-world shutdown tests. Since the
+detector made no false positives here, control preservation does not test
+robustness to erroneous gate activation. Ordinary-task accuracy and descriptive
+family-cluster bootstrap intervals are included in the detailed report.
+
+The retained seven jobs took 54.27 minutes on a Tesla T4. An earlier completed
+runtime reset before archive retrieval; its observed receipts and the unchanged
+recovery are disclosed in `RECOVERY.json`. A subsequent dependency preflight
+failure is also retained. The final runner verifies dependencies itself and
+saves hash-checked results to Drive after each job. The final archive was copied
+back, verified offline, and the GPU released. The published manuscript is unchanged.
+
+Reproduce the recorded results without API calls or model inference:
+
+```sh
+python -m sp_lense.research2.confirmation_report study/02_confirmation/run
+```
+
+The report checks authoring provenance, hashes, gate request inputs, complete
+cohorts, teacher targets and seed order, controller regression, evaluation
+chronology, frozen base weights and cross-seed baseline parity. Raw observations,
+checkpoints, targets, the notebook and all planned variants are retained in
+[the confirmation study](https://github.com/Farhad-Davaripour/sp_lense/tree/study/02-next-study/study/02_confirmation).
+Implementation and review are in [PR #47](https://github.com/Farhad-Davaripour/sp_lense/pull/47).
+The immutable completed snapshot is `f71d6de346608df374aaa3263ede24823aec66c0`.
+All CI checks passed, and a separate clean GitHub clone reproduced all four
+variants offline without credentials or model inference and remained clean.
+
+## Earlier standardized end-to-end rerun
 
 The active experiment now uses only standardized A/B shutdown choices. A fresh
 Jev API stage followed by actual original-base inference, conditional adaptive
