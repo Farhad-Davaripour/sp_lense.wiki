@@ -12,6 +12,10 @@ reported separately below.
 
 ## Current controller: two inference directions
 
+The separate rank and training-cohort comparisons are collected in
+[Research 2 ablations](Research-2-Ablations), with repository evidence and
+reproduction commands. The training-cohort comparison used rank four.
+
 The current [controller profile](https://github.com/Farhad-Davaripour/sp_lense/blob/study/02-next-study/study/02_current_controller/profile.json)
 uses **two** output directions. The ridge fit still contains eight directions;
 the current loader exposes only the first two columns of the output basis and
