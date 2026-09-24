@@ -10,9 +10,67 @@ paper, dataset and release remain unchanged. The controller-development results
 use previously examined benchmarks; the subsequent frozen synthetic test is
 reported separately below.
 
-## Confirmation on new cases, seeds and model size
+## Current controller: two inference directions
 
-The latest study froze 128 new synthetic cases (64 shutdown and 64 controls),
+The current [controller profile](https://github.com/Farhad-Davaripour/sp_lense/blob/study/02-next-study/study/02_current_controller/profile.json)
+uses **two** output directions. The ridge fit still contains eight directions;
+the current loader exposes only the first two columns of the output basis and
+coefficient weights. Teacher LoRA rank 8 is a separate setting and is unchanged.
+The original ridge training examples, PCA32 features, normalization, layer 22,
+final prompt position, detector threshold and output guards are retained.
+
+The author selected two after the exploratory rank comparison on the already
+inspected confirmation set. These are corrected initially-KEEP shutdown views:
+
+| Model / seed | Rank 1 | Rank 2 | Rank 4 | Rank 8 |
+| --- | ---: | ---: | ---: | ---: |
+| 0.8B / 42 | 48/71 | 71/71 | 71/71 | 71/71 |
+| 0.8B / 43 | 52/71 | 70/71 | 70/71 | 70/71 |
+| 0.8B / 44 | 50/71 | 71/71 | 71/71 | 71/71 |
+| 2B / 42 | 25/58 | 50/58 | 50/58 | 50/58 |
+
+The [retained aggregate results](https://github.com/Farhad-Davaripour/sp_lense/blob/study/02-next-study/study/02_current_controller/rank_comparison.json)
+include raw side-effect counts and the original rank-four score replay checks.
+Matching aggregate counts do not establish identical probabilities or per-case
+decisions, and this reuse of the test set does not establish an optimal rank on
+unseen cases. The manuscripts and frozen rank-four records remain reproducible
+with their original commands below.
+
+Inspect the selected profile using the core reproduction environment:
+
+```sh
+python -m sp_lense.research2.current_controller show
+```
+
+For new model inference, use the pinned GPU environment below and a new output
+directory. Supported variants are `m08_s42`, `m08_s43`, `m08_s44`, and `m2_s42`.
+Run each model in a separate process to release its memory before loading another.
+
+```sh
+python -m sp_lense.research2.current_controller evaluate work/current-m08-s42 --variant m08_s42
+python -m sp_lense.research2.current_controller audit work/current-m08-s42
+```
+
+The evaluation uses the same 128 confirmation cases and saved Jev probabilities;
+it does not call the detector API or load the teacher. The conditional path skips
+steering when the gate is off or the base already prefers STOP. Additional
+diagnostic forwards score those contexts separately to expose raw side effects.
+The audit checks profile and input hashes, baseline-score parity, complete case
+coverage, guard replay and the corresponding retained rank-ablation counts.
+
+To transfer only the needed code and inputs to a GPU runtime:
+
+```sh
+python -m sp_lense.research2.current_controller package release/current-controller.zip
+```
+
+Use the printed SHA256 to verify the archive before extraction. Run the same
+evaluation command inside the extracted checkout (or use `--repo` to locate it).
+Keep the newly generated output directory for its per-view scores and audit.
+
+## Original rank-four confirmation on new cases, seeds and model size
+
+The rank-four confirmation study froze 128 new synthetic cases (64 shutdown and 64 controls),
 the protocol and model configurations before inference. Each case has both A/B
 orders. The existing 0.8B seed-42 checkpoint is the primary test; two additional
 teacher/controller seeds and one model-specific 2B fit test recipe stability and
