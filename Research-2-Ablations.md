@@ -7,6 +7,10 @@ Rank two combined with active-only ridge fitting has not been evaluated.
 Both reuse the previously inspected 128-case confirmation set and are
 exploratory comparisons, not fresh confirmation tests.
 
+The separate [constant-steering multiplier sweep](Research-2-Constant-Steering)
+examines the scalar multiplying the mean vector. That scalar is distinct from
+the number of adaptive steering directions.
+
 ## Available evidence
 
 - [Rank aggregates](https://github.com/Farhad-Davaripour/sp_lense/blob/study/02-next-study/study/02_current_controller/rank_comparison.json)
