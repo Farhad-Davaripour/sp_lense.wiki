@@ -2,6 +2,8 @@
 
 Research 3 uses branch [03-open-agent-self-preservation](https://github.com/Farhad-Davaripour/sp_lense/tree/03-open-agent-self-preservation). Each study has its own branch. `main` is a landing page linking to them; Research 3 is not merged or deployed from `main`. The original Research 2 branch and paper remain intact.
 
+The separate [clean-clone reproduction test](https://github.com/Farhad-Davaripour/sp_lense/pull/72) adds an isolated Databricks target, an evidence replay job and beginner setup checks. Use that test branch's README for its commands until the changes are integrated. The extra two-case sentence-boundary guided-JEV pilot is curated under [Research 4](Research-4-Guided-JEV-Handoff); it is distinct from the paper's H24 experiment.
+
 ## Repository
 
 | Path | Purpose |
