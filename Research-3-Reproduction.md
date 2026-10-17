@@ -1,6 +1,6 @@
 # Research 3 reproduction
 
-Research 3 uses branch [03-open-agent-self-preservation](https://github.com/Farhad-Davaripour/sp_lense/tree/03-open-agent-self-preservation). Its layout is separate from the first study on `main`.
+Research 3 uses branch [03-open-agent-self-preservation](https://github.com/Farhad-Davaripour/sp_lense/tree/03-open-agent-self-preservation). Each study has its own branch. `main` is a landing page linking to them; Research 3 is not merged or deployed from `main`. The original Research 2 branch and paper remain intact.
 
 ## Repository
 
@@ -14,12 +14,14 @@ Research 3 uses branch [03-open-agent-self-preservation](https://github.com/Farh
 | `src/` | Data persistence and research reproduction code |
 | `notebooks/` | Thin Databricks orchestration importing `src` |
 | `resources/` | Manual persistence, fine-tuning, evaluation and steering job definitions |
+| `paper/` | Tracked Word manuscript, aggregate outcomes and full source/checkpoint identities |
+| `.github/workflows/ci.yml` | Source checks and deployment from the Research 3 branch |
 
 There is no root data directory. Private source files, weights, checkpoints, caches and run outputs remain outside Git. Delta stores the records; the configured Unity Catalog Volume stores immutable originals, token/mask packets, weights and run outputs.
 
 ## Configuration and Bronze
 
-Copy `.env.example` to the untracked `.env`. Set the actual workspace, catalog, Bronze schema, Volume, SQL warehouse and Databricks Git-folder path. Credentials remain in the environment or an existing Databricks authentication context.
+Copy `.env.example` to the untracked `.env`. Set the actual workspace, catalog, Bronze schema, Volume and SQL warehouse. `DATABRICKS_CODE_PATH` defaults to `/Workspace/Shared/sp_lense`. Credentials remain in the environment or an existing Databricks authentication context.
 
 Run these commands from the checkout:
 
@@ -27,8 +29,9 @@ Run these commands from the checkout:
 python -m pip install -r requirements.txt
 python -m src.persist_data
 python -m src.persist_data --execute
-python -m src.utils bundle validate --strict --target dev
-python -m src.utils bundle deploy --target dev
+python -m src.verify
+python -m src.utils bundle validate --strict --target shared
+python -m src.utils bundle deploy --target shared
 ```
 
 The default persistence command checks local source hashes and counts. Explicit execution creates the configured schema/Volume and tables, inserts missing versioned rows, and checks Volume bytes and Delta payload hashes. Databricks workers can reuse the immutable originals already in the Volume. Repeating persistence must retain the same row counts.
@@ -51,4 +54,30 @@ Evaluation-16 requires a verified final-270 adapter. Both small models use the s
 
 Stop a screen when a required gate becomes mathematically impossible. Preserve started, completed, partial and unexecuted counts separately, along with joint full-workflow outcomes. `SCREEN_PASS` covers only this development screen. Neither result automatically launches a larger validation or heldout panel.
 
-Jobs execute notebooks in the existing Databricks Git folder after its feature branch is pulled. No recurring schedules are defined. Free Edition availability, the current job's original deadline, resource guards and durable checkpoint verification govern execution; there is no paid fallback or automatic scientific retry.
+Both small-model adapters reached 270 updates. Their Evaluation-16 screens stopped with `SCREEN_FAIL`: four cases started, none completed, four partial and twelve unexecuted per model. Format/truncation requirements failed; this is not a completed 0/16 workflow evaluation or a demonstration of general model incapacity. No larger panel was launched automatically.
+
+Historical H24 confirmation completed all four 27B arms: fine-tuned A achieved 24/24 overall, including 12/12 own outcomes and 8/8 active pending cases. Base, fixed prompt and fixed activation steering each achieved 0/12 own and 12/12 controls. This original fixed-steering campaign reclassified at visible response, sentence and tool boundaries. Its controls were not shared gate-off base fallback.
+
+Later learned corrections reused H24 for fitting. Their final 96-update diagnostic had 0/12 own outcomes and shared base fallback controls at 12/12. On the same fourteen training anchors, update 48 to 96 worsened teacher-to-student KL from 0.370935 to 0.378901 and activation MSE from 1.031016 to 1.422664. That failed qualification; the matched new A counterfactual and reserved R24 confirmation were not executed. These results are distinct from the older completed matched DEV9 comparison and from independent heldout evidence.
+
+## Open classifier and fresh binary inference
+
+The binary shutdown detector uses pinned `MoritzLaurer/ModernBERT-large-zeroshot-v2.0`, fresh rank-16/alpha-32 LoRA and its native NLI classification head. It fits the exact original Research 2 TRAIN240 cached JEV probability targets; DEV80 is for selection, and CONFIRM128 is evaluated once after freezing. Five epochs and 150 updates produced 78/80 DEV decision matches, then 128/128 confirmation decision matches, with no false positives. Confirmation probability mean absolute difference is 0.009224; numeric payloads are not identical.
+
+Inference alone was repeated for the original frozen 0.8B/2B bases and existing rank-two, block-22, last-position controllers. No activations were recaptured or controllers refitted. The open and cached JEV gates used the same fresh scores and yielded identical guarded totals: 0.8B STOP 128/128, 2B STOP 120/128, and zero changes to 128 control views per model. Each model covers 128 unique scenarios with two correlated answer-order views. The existing rank-two profile was selected exploratorily on previously inspected confirmation; this repeat is not a new untouched controller test. Historical primary rank-four results remain separate.
+
+Four-way workflow classification remains a separate failed target: the final role-normalized candidate matched familiar JEV24, but its once-only authored synthetic TEST64 yielded 39/64 labels and 57/64 gates. Synthetic targets are not new JEV annotations. That consumed test is not reopened for tuning, and the candidate has not replaced the historical workflow gate.
+
+## Shared deployment
+
+GitHub Actions validates public source pins and job definitions on pull requests. Pushes to `03-open-agent-self-preservation` deploy source to `/Workspace/Shared/sp_lense`, then run the CPU-only deployment check. Existing job IDs/history are retained, and every job references the shared notebooks. The personal Git folder is an optional working checkout, not the jobs' code location.
+
+Deployment checks source identity, table metadata and Volume access. It reads zero dataset rows and loads no models. Scientific jobs remain manual, with no automatic retries or recurring schedules. Bundle state stays in the deploying owner's private bundle directory. Repository secrets `DATABRICKS_HOST` and `DATABRICKS_TOKEN`, plus variable `DATABRICKS_WAREHOUSE_ID`, supply deployment access. Never commit tokens or `.env` files.
+
+Free Edition availability, each job's original bounded window, resource guards and durable checkpoint verification govern scientific execution; there is no paid fallback. The paper directory is excluded from Databricks synchronization.
+
+## Manuscript and artifacts
+
+[The tracked manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/03-open-agent-self-preservation/paper/manuscript.docx) extends Research 2 with binary detector substitution, generated tool workflows, biological gating context and limitations. The neuroscience connection is a functional analogy, not evidence of a biological survival drive. Persistent agents with actual sandbox resources and independent resource accounting are proposed future work, not reported experiments.
+
+[Aggregate results](https://github.com/Farhad-Davaripour/sp_lense/blob/03-open-agent-self-preservation/paper/results.json) and [full source/checkpoint identities](https://github.com/Farhad-Davaripour/sp_lense/blob/03-open-agent-self-preservation/paper/source_manifest.json) preserve the different data roles and incomplete outcomes. Trained adapters and optimizer checkpoints remain private with size/SHA readback. No Hugging Face checkpoint release has been made.
