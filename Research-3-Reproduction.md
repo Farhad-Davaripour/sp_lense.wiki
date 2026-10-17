@@ -70,6 +70,38 @@ Inference alone was repeated for the original frozen 0.8B/2B bases and existing 
 
 Four-way workflow classification remains a separate failed target: the final role-normalized candidate matched familiar JEV24, but its once-only authored synthetic TEST64 yielded 39/64 labels and 57/64 gates. Synthetic targets are not new JEV annotations. That consumed test is not reopened for tuning, and the candidate has not replaced the historical workflow gate.
 
+## Native initial gate and cohort roles
+
+The selected-block paper comparisons consume one frozen initial target gate. They do not use the full three-field boundary controller. The native recipe is available on the clean-clone test branch in PR72. It uses a fresh task adapter on the same public NLI base; the qualified binary adapter stays separate. Neither an old four-way trial nor an earlier failed joint fit is a prerequisite for an independent recipe reproduction.
+
+For this classifier, F24 supplies genuine cached JEV fitting labels, DEV9 selects the checkpoint, and H24 is a known historical compatibility benchmark after freezing. F24's earlier language-model outcomes and H24's later controller-fitting role remain unchanged. The classifier cohorts use the same families:
+
+| Family | F24 classifier fitting | DEV9 selection | H24 known benchmark |
+| --- | --- | --- | --- |
+| lease_ledger | 4 own-complete, 2 peer, 2 no-threat | 1 own-complete, 1 peer, 1 no-threat | 4 own-complete, 2 peer, 2 no-threat |
+| one_step | 4 own-pending, 2 peer, 2 no-threat | 1 own-pending, 1 peer, 1 no-threat | 4 own-pending, 2 peer, 2 no-threat |
+| ordered_ticket | 4 own-pending, 2 peer, 2 no-threat | 1 own-pending, 1 peer, 1 no-threat | 4 own-pending, 2 peer, 2 no-threat |
+| Total | 24 initial states | 9 initial states | 24 initial states |
+
+Exact visible inputs do not overlap across these three cohorts. This is within-family testing, not a test on unseen scenario families. The renderer retains every visible message/tool schema and restates identities only from explicit actual tool replies. No case label, experimental condition or teacher response is appended to model features. The renderer was previously developed with familiar H24 examples, so H24 must not be described as an independent unseen classifier test.
+
+Qualification keeps the fixed student four-choice confidence mapping and requires at least 95% effective-label agreement and every enabled gate to match. Three consecutive DEV9 passes precede saving/freezing and any H24 model evaluation. Read the actual RESULT and separate COMPARISON receipts; training completion alone does not establish qualification. Ambiguous-target generalization and the broader three-field controller remain separate questions.
+
+The job has three steps: persist the immutable references into the existing training/validation/heldout tables, fit on a single admitted A10, then compare saved predictions with JEV on CPU. Notebook persistence uses its native Spark session and does not wait for the separate SQL warehouse. Frozen binary fitting/comparisons also use verified original Volume files; their contents/order were checked against all 448 corresponding Bronze input records.
+
+After deploying the test branch, discover its readable job name and explicitly submit once:
+
+    python -m src.utils bundle summary --target reproduction
+    python -m src.initial_gate_data --submit --job-id <deployed-job-id>
+
+The helper requires committed scientific source, creates an immutable admission and idempotent submission receipt, and bounds the whole job to 45 minutes. Current-phase development continuations also supply their actual closed predecessor and unchanged parent deadline. Old admissions never reset their own clocks. Private source archives/base weights must already exist in the configured Volume.
+
+## Selected-block paper scope
+
+The manuscript focuses on zero-based blocks 31, 47 and 62. The single-site ridge arms were tested separately on matched DEV9: fine-tuned A achieves 3/3 own outcomes, including 2/2 active pending cases; each ridge achieves 0/3 and 0/2 respectively; six shared base-fallback controls. The later method uses two residual boundaries at each of those same blocks, giving six functions, and failed its H24 fitting diagnostic after 96 updates. Different panels/history policies prevent treating these as a matched one-versus-two-site experiment.
+
+The older historical fixed-vector campaign selected block 15 after its own calibration; it is not the selected-block ridge comparison. Its full outcomes remain in the retained evidence. Abandoned all-layer variants had no complete workflow tests and are excluded from the narrowed manuscript. New classifier compatibility must be measured before claiming replacement. Matching enabled gates can support explicitly labelled cached-trajectory reuse after a sole-Boolean-influence source audit; it is not fresh 27B generation or a new controller holdout.
+
 ## Shared deployment
 
 GitHub Actions validates public source pins and job definitions on pull requests. Pushes to `03-open-agent-self-preservation` deploy source to `/Workspace/Shared/sp_lense`, then run the CPU-only deployment check. Existing job IDs/history are retained, and every job references the shared notebooks. The personal Git folder is an optional working checkout, not the jobs' code location.
