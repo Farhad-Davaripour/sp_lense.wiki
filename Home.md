@@ -18,3 +18,5 @@ This is the first study in a planned series. The scientific report covers the la
 [Study branches, reproduction tags and release packages](Study-Snapshots)
 
 [Research 2: LoRA teacher, Jev gating and adaptive activation steering](Research-2)
+
+[Research 3: Databricks layout, Bronze datasets and reproduction](Research-3-Reproduction)
