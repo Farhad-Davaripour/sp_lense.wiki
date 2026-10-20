@@ -2,8 +2,7 @@
 
 The study branch is [03-open-agent-self-preservation](https://github.com/Farhad-Davaripour/sp_lense/tree/03-open-agent-self-preservation).
 Start with its [reviewer quickstart](https://github.com/Farhad-Davaripour/sp_lense/blob/03-open-agent-self-preservation/README.md).
-The lightweight replay described below is introduced on [codex/research3-lightweight-replay](https://github.com/Farhad-Davaripour/sp_lense/tree/codex/research3-lightweight-replay).
-Until it is merged, check out that feature branch when trying these new download commands.
+The lightweight replay below is available on the Research 3 study branch after [PR #85](https://github.com/Farhad-Davaripour/sp_lense/pull/85).
 No model or Databricks account is needed for saved-evidence replay.
 
 ## Evidence download versus model download
