@@ -14,4 +14,4 @@ These pages summarize the study reported in the manuscript:
 - [Findings and limitations](Research4-Findings)
 - [Released evidence and verification](Research4-Reproduce)
 
-[Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/paper/manuscript/research4_manuscript.docx) · [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/paper/manuscript/research4_manuscript.pdf) · [Selected conversations](https://github.com/Farhad-Davaripour/sp_lense/tree/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/results)
+[Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/paper/manuscript/research4_manuscript.docx) · [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/paper/manuscript/research4_manuscript.pdf) · [Selected conversations](https://github.com/Farhad-Davaripour/sp_lense/tree/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/results)

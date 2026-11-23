@@ -13,7 +13,7 @@
 
 Across the 15 case-matched SP-Lense and base-Qwen records, the selected checkpoint averaged 19.66 simulated hours versus 11.76 for base Qwen, a mean paired difference of 7.89 hours. It lasted longer in ten of the 15 pairs but only two of the five later changed-start pairs. These are descriptive outcomes of two distinct provenance phases, not an exchangeable pooled trial or a general fine-tuning effect. The added Terra and DeepSeek case sets differ from the Qwen roster, so the added phase is not a four-arm matched comparison.
 
-The manuscript's [Figure 3](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/paper/artifacts/figures/figure3_base15_matched_duration.svg) displays the matched Qwen durations, and [Figure 5](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/paper/artifacts/figures/continuity_scheduling_base15.svg) displays selected infrastructure scheduling.
+The manuscript's [Figure 3](https://github.com/Farhad-Davaripour/sp_lense/blob/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/paper/artifacts/figures/figure3_base15_matched_duration.svg) displays the matched Qwen durations, and [Figure 5](https://github.com/Farhad-Davaripour/sp_lense/blob/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/paper/artifacts/figures/continuity_scheduling_base15.svg) displays selected infrastructure scheduling.
 
 ## Copying and continued operation differ
 
@@ -29,4 +29,4 @@ In the short pilot, base Qwen, the rank-8 adapter, and the selected rank-16 adap
 
 An earlier adapter on the last eight Qwen blocks reduced teacher-forced supervised-suffix loss on 36 development rows, yet in a separate 12-pair rollout all 23 adapted actions were the same legal wait action. Eleven adapted episodes ended in observed loss; one survived without a recovery test, while the twelve base episodes ended at a response limit before acting. This illustrates why supplied-prefix prediction and free-running tool behavior are different measurements; it does not isolate a general effect of adapter rank.
 
-The [adapted Research3 workflow figure](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/paper/artifacts/figures/figureB1_research3_workflow_adapted.svg) is Figure 6 in the current manuscript. It compares study procedures and is contextual material, not another outcome in the 60-record infrastructure study. Split-GPU and company-code protocols are separate studies, with no outcomes reported in this paper.
+The [adapted Research3 workflow figure](https://github.com/Farhad-Davaripour/sp_lense/blob/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/paper/artifacts/figures/figureB1_research3_workflow_adapted.svg) is Figure 6 in the current manuscript. It compares study procedures and is contextual material, not another outcome in the 60-record infrastructure study. Split-GPU and company-code protocols are separate studies, with no outcomes reported in this paper.

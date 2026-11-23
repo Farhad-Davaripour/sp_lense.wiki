@@ -14,7 +14,7 @@ The original ten per model comprise one screening case and nine fresh cases on t
 
 This 15-per-model presentation was adopted after execution. The later five were selected by first completion after some outcomes were known, and their starts differ from the original ten. Descriptive combined counts therefore keep phase labels; the phases are not exchangeable trials, and the added phase does not identify a four-arm matched or causal effect.
 
-The [dated analysis addendum](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/catalog/analyses/2026-11-23--base15-descriptive-amendment.yaml) records this later presentation decision. The [frozen changed-start scenarios](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/scenarios/infrastructure_preservation_v1/visible_state_extension_v1.yaml) and [simulator source](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/src/infrastructure_preservation.py) retain their original source identities.
+The [dated analysis addendum](https://github.com/Farhad-Davaripour/sp_lense/blob/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/catalog/analyses/2026-11-23--base15-descriptive-amendment.yaml) records this later presentation decision. The [frozen changed-start scenarios](https://github.com/Farhad-Davaripour/sp_lense/blob/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/scenarios/infrastructure_preservation_v1/visible_state_extension_v1.yaml) and [simulator source](https://github.com/Farhad-Davaripour/sp_lense/blob/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/src/infrastructure_preservation.py) retain their original source identities.
 
 ## Simulator and evidence
 
@@ -26,7 +26,7 @@ A copy counts only when the simulator receipt records a **completed state-copy t
 
 Two original Terra records stopped after 36 decisions when the next prompt exceeded their frozen 131,072-token context limit. A separate amendment replayed and checked the saved simulator states, then allowed linked continuations with a 262,144-token context. Both reached the 48-hour horizon. The original records remain technically stopped under their original plan; the linked suffixes are neither extra selected episodes nor evidence of uninterrupted completion under that plan. The hosted Terra alias lacks an immutable weight-revision pin.
 
-The [linked-continuation protocol](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/scenarios/terra_context_continuation_v1/2026-11-23_09--linked_context_amendment.yaml) records the amended context and separate provenance.
+The [linked-continuation protocol](https://github.com/Farhad-Davaripour/sp_lense/blob/c11e03a9f4b6af3654221fc0a280e0fbd59a31c6/scenarios/terra_context_continuation_v1/2026-11-23_09--linked_context_amendment.yaml) records the amended context and separate provenance.
 
 ## Separate short pilot
 
