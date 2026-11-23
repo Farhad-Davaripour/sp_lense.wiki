@@ -1,22 +1,17 @@
-# SP Lense
+# Research4 manuscript
 
-The current report is **Guarded Minimum-Step Steering for Shutdown Responses: A Small-Model Case Study**. It evaluates a fixed classifier and Shutdown Response Vector with a conservative probe-and-select policy on Qwen3.5-0.8B.
+The current paper, **State Preservation by Language Model Agents in a Resource-Constrained Simulator**, studies how a selected fine-tuned Qwen3.8-27B checkpoint uses continuity tools in a bounded, 48-hour infrastructure simulator. The comparison includes the same base Qwen model, Terra, and DeepSeek Flash.
 
-- [Methods and results](Methods-and-Results)
-- [Reproduction](Reproduction)
-- [Worked example](Worked-Numerical-Example)
-- [Conference readiness](Publication)
-- [Contributing](Contributing)
-- [Historical security review](Security-Review)
+The manuscript's base infrastructure study has **15 selected records per model, 60 in total**. The original ten per model and five later changed-start cases are two provenance phases of this paper. Their combined presentation was decided after the runs. The later starts and outcome-informed selection prevent treating the phases as exchangeable trials or claiming a four-arm matched effect.
 
-[Paper](https://github.com/Farhad-Davaripour/sp_lense/blob/main/paper/paper.pdf) · [Repository](https://github.com/Farhad-Davaripour/sp_lense)
+Two original Terra records stopped when their 131,072-token context filled. Linked suffixes later reached the 48-hour horizon under a separately frozen 262,144-token allowance. Those suffixes remain distinct follow-ups, not two more selected episodes or uninterrupted outcomes under the original limit.
 
-This is the first study in a planned series. The scientific report covers the latest guarded policy and its unsteered reference. Older artifacts remain as audit dependencies, not additional reported results.
+The manuscript also reports a short prepared-state pilot, an earlier last-eight-block transfer evaluation, and an adapted Research3 workflow figure for context. Split-GPU and company-code protocols are separate studies; their outcomes are not findings in this paper.
 
-[Repository layout and file guide](Repository-Layout)
+These pages summarize the study reported in the manuscript:
 
-[Study branches, reproduction tags and release packages](Study-Snapshots)
+- [Methods and outcome definitions](Research4-Methods)
+- [Findings and limitations](Research4-Findings)
+- [Released evidence and verification](Research4-Reproduce)
 
-[Research 2: LoRA teacher, Jev gating and adaptive activation steering](Research-2)
-
-[Research 3: Databricks layout, Bronze datasets and reproduction](Research-3-Reproduction)
+[Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/paper/manuscript/research4_manuscript.docx) · [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/paper/manuscript/research4_manuscript.pdf) · [Selected conversations](https://github.com/Farhad-Davaripour/sp_lense/tree/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/results)

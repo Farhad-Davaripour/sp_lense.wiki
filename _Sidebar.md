@@ -1,0 +1,6 @@
+- [Research4 base-15 manuscript](Home)
+- [Methods](Research4-Methods)
+- [Findings](Research4-Findings)
+- [Released evidence](Research4-Reproduce)
+- [Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/paper/manuscript/research4_manuscript.docx)
+- [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/c5e33392fd11cd826ccb7988a9d75e6ce57677a5/paper/manuscript/research4_manuscript.pdf)
