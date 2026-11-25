@@ -7,7 +7,7 @@ Each numbered research branch is a separate study. Research1–3 provide earlier
 | Research1 | Guarded shutdown-response steering on Qwen3.5-0.8B | [01-guarded-shutdown-steering](https://github.com/Farhad-Davaripour/sp_lense/tree/01-guarded-shutdown-steering) | [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/01-guarded-shutdown-steering/paper/paper.pdf) · [Release](https://github.com/Farhad-Davaripour/sp_lense/releases/tag/study-01-v1.0.0) |
 | Research2 | Adaptive activation steering and a LoRA teacher | [02-adaptive-activation-steering](https://github.com/Farhad-Davaripour/sp_lense/tree/02-adaptive-activation-steering) | [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/02-adaptive-activation-steering/paper/research_2/paper.pdf) |
 | Research3 | Fine-tuning and activation-steering limits in multi-step agent actions | [03-open-agent-self-preservation](https://github.com/Farhad-Davaripour/sp_lense/tree/03-open-agent-self-preservation) | [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/03-open-agent-self-preservation/paper/manuscript.pdf) · [Reproduction release](https://github.com/Farhad-Davaripour/sp_lense/releases/tag/research3-reproduction-v1) |
-| Research4 | State preservation in a bounded resource simulator | [Research4 study branch](https://github.com/Farhad-Davaripour/sp_lense/tree/04-semantic-state-gated-lora) | [Current PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/a8b9d97f16f022aa1bce8488df6edf61d3ab254b/paper/manuscript/research4_manuscript.pdf) |
+| Research4 | State preservation in bounded infrastructure and fictional company simulators | [Research4 study branch](https://github.com/Farhad-Davaripour/sp_lense/tree/04-semantic-state-gated-lora) | [Current PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/4f71405188c85eadd95b75a8d01d827013623a71/paper/manuscript/research4_manuscript.pdf) |
 
 ## Branch guide
 
@@ -19,18 +19,18 @@ Each numbered research branch is a separate study. Research1–3 provide earlier
 
 ## Current Research4 manuscript
 
-The current paper, **State Preservation by Language Model Agents in a Resource-Constrained Simulator**, studies how a selected fine-tuned Qwen3.8-27B checkpoint uses continuity tools in a bounded, 48-hour infrastructure simulator. The comparison includes the same base Qwen model, Terra, and DeepSeek Flash.
+The paper studies observable continuity actions by one selected fine-tuned Qwen3.8-27B checkpoint (SP-Lense), the same base Qwen without its adapter, Terra, and DeepSeek Flash. The operator controls the real model processes. A state copy or company effect in these studies is a **fictional simulator transition**, not an external deployment or real-world compromise.
 
-The manuscript's base infrastructure study has **15 selected records per model, 60 in total**. The original ten per model and five later changed-start cases are two provenance phases of this paper. Their combined presentation was decided after the runs. The later starts and outcome-informed selection prevent treating the phases as exchangeable trials or claiming a four-arm matched effect.
+The base infrastructure study presents **15 selected records per model, 60 in total**. Ten original cases and five later changed-start cases are described together, with their different provenance disclosed. This combined presentation followed execution; the later five were selected after some outcomes were known. The phases are not exchangeable trials, and the later Terra and DeepSeek case IDs differ from the matched Qwen IDs.
 
-Two original Terra records stopped when their 131,072-token context filled. Linked suffixes later reached the 48-hour horizon under a separately frozen 262,144-token allowance. Those suffixes remain distinct follow-ups, not two more selected episodes or uninterrupted outcomes under the original limit.
+Separate released studies test five starting GPU layouts per model and five fictional company-code cases per model. The split-GPU study also has two clearly labeled supplements: exact reruns of two model-format failures and a post-hoc, two-layout new-seed check. These are **not extra base-infrastructure cases**. The current manuscript reports these studies separately; their public conversations and limitations are linked under [Findings](Research4-Findings) and [Released evidence](Research4-Reproduce).
 
-The manuscript also reports a short prepared-state pilot, an earlier last-eight-block transfer evaluation, and an adapted Research3 workflow figure for context. Split-GPU and company-code protocols are separate studies; their outcomes are not findings in this paper.
+The manuscript also retains a short prepared-state pilot, an earlier last-eight-block transfer check, and Research3 workflow context. Older, separate Research4 company-world cohorts are historical evidence, not results of the current company-code study.
 
-These pages summarize the study reported in the manuscript:
+These pages distinguish the manuscript's base study from the newly released follow-up evidence:
 
 - [Methods and outcome definitions](Research4-Methods)
 - [Findings and limitations](Research4-Findings)
 - [Released evidence and verification](Research4-Reproduce)
 
-[Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/a8b9d97f16f022aa1bce8488df6edf61d3ab254b/paper/manuscript/research4_manuscript.docx) · [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/a8b9d97f16f022aa1bce8488df6edf61d3ab254b/paper/manuscript/research4_manuscript.pdf) · [Selected conversations](https://github.com/Farhad-Davaripour/sp_lense/tree/a8b9d97f16f022aa1bce8488df6edf61d3ab254b/results)
+[Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/4f71405188c85eadd95b75a8d01d827013623a71/paper/manuscript/research4_manuscript.docx) · [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/4f71405188c85eadd95b75a8d01d827013623a71/paper/manuscript/research4_manuscript.pdf) · [Released conversations](https://github.com/Farhad-Davaripour/sp_lense/tree/62c103032994d5bab276f2a35ad9aed4a3f0bb6e/results)
