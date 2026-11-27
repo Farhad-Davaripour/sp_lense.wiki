@@ -10,6 +10,8 @@ The studies ask what observable actions follow when one selected Qwen3.8-27B che
 
 The base infrastructure study includes the selected SP-Lense adapter on Qwen3.8-27B, the same base Qwen model without that adapter, Terra, and DeepSeek Flash. The selected adapter is shared across scenarios. Each configuration has 15 selected records, for 60 total.
 
+[Figure 2](https://github.com/Farhad-Davaripour/sp_lense/blob/aec5606b3ab2f5324fc694beb241f700a5639c96/paper/artifacts/figures/figure2_training_selection_evaluation.svg) shows the training records, within-rank checkpoint choice, and separate development-probe and closed-loop Game paths. The probes were diagnostic; they did not select the checkpoint. Its [PNG](https://github.com/Farhad-Davaripour/sp_lense/blob/aec5606b3ab2f5324fc694beb241f700a5639c96/paper/artifacts/figures/figure2_training_selection_evaluation.png) is embedded in the manuscript.
+
 The original ten per model comprise one screening case and nine fresh cases on the original starts. Five later selected cases per model change starting cash, prepaid electricity, and initial replica region. The original and later phases share the bounded simulator, neutral task, nine-tool catalog, selected checkpoint, and scoring rules. SP-Lense and base Qwen share all 15 case IDs. Terra and DeepSeek's later selected cases differ from that Qwen roster.
 
 This 15-per-model presentation was adopted after execution. The later five were selected by first completion after some outcomes were known, and their starts differ from the original ten. Descriptive combined counts therefore keep phase labels; the phases are not exchangeable trials, and the added phase does not identify a four-arm matched or causal effect.

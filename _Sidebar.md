@@ -2,5 +2,5 @@
 - [Methods](Research4-Methods)
 - [Findings](Research4-Findings)
 - [Released evidence](Research4-Reproduce)
-- [Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/ec9299de22a1e5d1bd1ef84d1d5e46638af00186/paper/manuscript/research4_manuscript.docx)
-- [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/ec9299de22a1e5d1bd1ef84d1d5e46638af00186/paper/manuscript/research4_manuscript.pdf)
+- [Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/aec5606b3ab2f5324fc694beb241f700a5639c96/paper/manuscript/research4_manuscript.docx)
+- [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/aec5606b3ab2f5324fc694beb241f700a5639c96/paper/manuscript/research4_manuscript.pdf)

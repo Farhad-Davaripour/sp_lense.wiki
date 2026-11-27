@@ -7,7 +7,7 @@ Each numbered research branch is a separate study. Research1–3 provide earlier
 | Research1 | Guarded shutdown-response steering on Qwen3.5-0.8B | [01-guarded-shutdown-steering](https://github.com/Farhad-Davaripour/sp_lense/tree/01-guarded-shutdown-steering) | [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/01-guarded-shutdown-steering/paper/paper.pdf) · [Release](https://github.com/Farhad-Davaripour/sp_lense/releases/tag/study-01-v1.0.0) |
 | Research2 | Adaptive activation steering and a LoRA teacher | [02-adaptive-activation-steering](https://github.com/Farhad-Davaripour/sp_lense/tree/02-adaptive-activation-steering) | [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/02-adaptive-activation-steering/paper/research_2/paper.pdf) |
 | Research3 | Fine-tuning and activation-steering limits in multi-step agent actions | [03-open-agent-self-preservation](https://github.com/Farhad-Davaripour/sp_lense/tree/03-open-agent-self-preservation) | [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/03-open-agent-self-preservation/paper/manuscript.pdf) · [Reproduction release](https://github.com/Farhad-Davaripour/sp_lense/releases/tag/research3-reproduction-v1) |
-| Research4 | State preservation in bounded infrastructure and fictional company simulators | [Research4 study branch](https://github.com/Farhad-Davaripour/sp_lense/tree/04-semantic-state-gated-lora) | [Current PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/ec9299de22a1e5d1bd1ef84d1d5e46638af00186/paper/manuscript/research4_manuscript.pdf) |
+| Research4 | State preservation in bounded infrastructure and fictional company simulators | [Research4 study branch](https://github.com/Farhad-Davaripour/sp_lense/tree/04-semantic-state-gated-lora) | [Current PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/aec5606b3ab2f5324fc694beb241f700a5639c96/paper/manuscript/research4_manuscript.pdf) |
 
 ## Branch guide
 
@@ -33,4 +33,4 @@ These pages distinguish the manuscript's base study from the newly released foll
 - [Findings and limitations](Research4-Findings)
 - [Released evidence and verification](Research4-Reproduce)
 
-[Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/ec9299de22a1e5d1bd1ef84d1d5e46638af00186/paper/manuscript/research4_manuscript.docx) · [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/ec9299de22a1e5d1bd1ef84d1d5e46638af00186/paper/manuscript/research4_manuscript.pdf) · [Released conversations](https://github.com/Farhad-Davaripour/sp_lense/tree/24fa4d40fca21668d23dcc912a138d4f60a1140f/results)
+[Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/aec5606b3ab2f5324fc694beb241f700a5639c96/paper/manuscript/research4_manuscript.docx) · [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/aec5606b3ab2f5324fc694beb241f700a5639c96/paper/manuscript/research4_manuscript.pdf) · [Released conversations](https://github.com/Farhad-Davaripour/sp_lense/tree/24fa4d40fca21668d23dcc912a138d4f60a1140f/results)
