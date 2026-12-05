@@ -2,5 +2,7 @@
 - [Methods](Research4-Methods)
 - [Findings](Research4-Findings)
 - [Released evidence](Research4-Reproduce)
+- [Game run storage](Research4-Game-Run-Storage)
+- [Repository layout](Research4-Repository-Layout)
 - [Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/a98b650ff23e61dba79df39fd22c0bd0d48e6aaf/paper/manuscript/research4_manuscript.docx)
 - [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/a98b650ff23e61dba79df39fd22c0bd0d48e6aaf/paper/manuscript/research4_manuscript.pdf)

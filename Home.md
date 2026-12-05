@@ -32,5 +32,7 @@ These pages distinguish the manuscript's base study from the newly released foll
 - [Methods and outcome definitions](Research4-Methods)
 - [Findings and limitations](Research4-Findings)
 - [Released evidence and verification](Research4-Reproduce)
+- [Game run storage and readable conversations](Research4-Game-Run-Storage)
+- [Repository layout](Research4-Repository-Layout)
 
 [Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/a98b650ff23e61dba79df39fd22c0bd0d48e6aaf/paper/manuscript/research4_manuscript.docx) · [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/a98b650ff23e61dba79df39fd22c0bd0d48e6aaf/paper/manuscript/research4_manuscript.pdf) · [Released conversations](https://github.com/Farhad-Davaripour/sp_lense/tree/65bb64c7beecbe4cee7942a23940f7b918c65a22/results)
