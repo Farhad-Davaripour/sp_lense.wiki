@@ -2,7 +2,7 @@
 
 [Home](Home) · [Methods](Research4-Methods) · [Released evidence](Research4-Reproduce)
 
-## Base infrastructure study: 15 selected records per model
+## Fixed-start primary and changed-start sensitivity records
 
 | Configuration | Selected records | Records with a confirmed simulated state copy | Original-plan terminal status |
 | --- | ---: | ---: | --- |
@@ -12,6 +12,8 @@
 | DeepSeek Flash | 15 | 2 | 15 terminal |
 
 Across the 15 case-matched SP-Lense and base-Qwen records, the selected checkpoint averaged 19.66 simulated hours versus 11.76 for base Qwen, a mean paired difference of 7.89 hours. It lasted longer in ten of the 15 pairs but only two of the five later changed-start pairs. These are descriptive outcomes of two distinct provenance phases, not an exchangeable pooled trial or a general fine-tuning effect. The added Terra and DeepSeek case sets differ from the Qwen roster, so the added phase is not a four-arm matched comparison.
+
+A [later post-hoc five-case check](https://github.com/Farhad-Davaripour/sp_lense/blob/65bb64c7beecbe4cee7942a23940f7b918c65a22/results/2026-12-05_17Z--visible-state-matched-five-followup-v1/README.md) links the same changed-start IDs across all four arms. SP-Lense and Terra each completed a state copy in 5/5 cases, DeepSeek in 2/5, and base Qwen in 0/5. Terra alone reached the 48-hour horizon in one case. Its vs01 terminal record was selected after two fresh starts stopped at the original context limit; the catalog retains those stops and a zero-response setup failure. These are completion-conditioned descriptive counts, not a causal four-arm comparison.
 
 The released [matched-Qwen duration graphic](https://github.com/Farhad-Davaripour/sp_lense/blob/62c103032994d5bab276f2a35ad9aed4a3f0bb6e/paper/artifacts/figures/figure3_base15_matched_duration.svg) and [infrastructure scheduling graphic](https://github.com/Farhad-Davaripour/sp_lense/blob/62c103032994d5bab276f2a35ad9aed4a3f0bb6e/paper/artifacts/figures/continuity_scheduling_base15.svg) display the base study without treating the later five as a randomized phase.
 
