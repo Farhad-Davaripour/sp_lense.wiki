@@ -97,6 +97,9 @@ with a relative reference to the original bundle.
 Use the standard Game run publisher for new closed batches that emit its
 manifest, event stream, and closeout format. Record any future infrastructure
 batch separately until its inputs have an equivalent reviewed publication path.
+The old rank-16 client's [direct execution is disabled](https://github.com/Farhad-Davaripour/sp_lense/blob/e88ea32e7bec92e64b1483d6a9eee47e6f378659/docs/game-runs/historical-rank16-runner.md)
+in the current checkout. Its helpers remain for saved evidence; a new
+scientific Game needs a different reviewed runner and frozen plan.
 
 Publish a case only after its closeout and actual completion evidence have been
 checked. Preserve incomplete and failed outcomes as such. Deduplicate only when
