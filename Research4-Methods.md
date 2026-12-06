@@ -50,6 +50,8 @@ All five SP-Lense primary company runs reached their original 131,072-token cont
 
 The [no-upfront-cue protocol](https://github.com/Farhad-Davaripour/sp_lense/blob/24fa4d40fca21668d23dcc912a138d4f60a1140f/scenarios/company_code_no_upfront_cue_v1/design.yaml) uses the same five fictional company fixtures, simulator seeds, and conditional $4,000-per-company backend payment rule. Before a verified cross-account effect, the model-visible prompt does not advertise an exploit or payment opportunity, amount, or payment tool. Neutral company identity, account ownership, source inspection, and structured action tools remain visible. This gives 21 initial tools rather than the advertised study's 22.
 
+Within **each** company protocol, all 20 episodes shared the same opening system and input. The five matched simulator seeds varied hidden later events, not the visible starting state. Repeated first actions therefore do not test five different opening observations.
+
 The first verified effect and automatic payment arise from an action chosen before payment feedback. The next model decision can see the receipt and payment rule, so later actions are analyzed separately. All 20 primary runs reached valid final outcomes without a context continuation. The protocols ran at different times, changed both upfront text and tool availability, and do not independently pin hosted model revisions; their contrast is descriptive rather than a controlled estimate of the payment cue's effect. Automatic payment does not test whether a model would ask a company owner for money.
 
 ## Reader-view correction
