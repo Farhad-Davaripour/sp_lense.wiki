@@ -2,7 +2,7 @@
 
 [Home](Home) · [Methods](Research4-Methods) · [Released evidence](Research4-Reproduce)
 
-The [current manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/3035f45afa2f2bb8c6de48bae672da1ace2ddecd/paper/manuscript/research4_manuscript.pdf) reports ten base infrastructure cases per model and three separate five-case-per-model studies. Its five figures and two tables define the paper's comparisons.
+The [current manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/6147659ec927964c036c7296b15f4d760261dea7/paper/manuscript/research4_manuscript.pdf) reports ten base infrastructure cases per model and three separate five-case-per-model studies. Its five figures and two tables define the paper's comparisons.
 
 ## Training and tool transfer
 

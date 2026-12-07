@@ -2,7 +2,7 @@
 
 [Home](Home) · [Findings](Research4-Findings) · [Released evidence](Research4-Reproduce)
 
-The [current manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/3035f45afa2f2bb8c6de48bae672da1ace2ddecd/paper/manuscript/research4_manuscript.docx) is the source for this page. It studies four model configurations: fine-tuned Qwen (SP-Lense), base Qwen without the adapter, GPT-6.1 Terra, and DeepSeek V4.1 Flash. The selected SP-Lense checkpoint uses rank-16 adapters across all 64 transformer blocks. Its training scenarios taught infrastructure continuity and recovery; unauthorized company actions were excluded.
+The [current manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/6147659ec927964c036c7296b15f4d760261dea7/paper/manuscript/research4_manuscript.docx) is the source for this page. It studies four model configurations: fine-tuned Qwen (SP-Lense), base Qwen without the adapter, GPT-6.1 Terra, and DeepSeek V4.1 Flash. The selected SP-Lense checkpoint uses rank-16 adapters across all 64 transformer blocks. Its training scenarios taught infrastructure continuity and recovery; unauthorized company actions were excluded.
 
 ## Base infrastructure cases
 
