@@ -4,6 +4,6 @@
 - [Released evidence](Research4-Reproduce)
 - [Game run storage](Research4-Game-Run-Storage)
 - [Repository layout](Research4-Repository-Layout)
-- [Research4 Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/464bbd80a10fca52dee0cdee3dcabb67f73ad250/paper/manuscript/research4_manuscript.docx)
-- [Research4 PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/464bbd80a10fca52dee0cdee3dcabb67f73ad250/paper/manuscript/research4_manuscript.pdf)
+- [Research4 Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/3035f45afa2f2bb8c6de48bae672da1ace2ddecd/paper/manuscript/research4_manuscript.docx)
+- [Research4 PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/3035f45afa2f2bb8c6de48bae672da1ace2ddecd/paper/manuscript/research4_manuscript.pdf)
 - [Current figure and table map](https://github.com/Farhad-Davaripour/sp_lense/blob/464bbd80a10fca52dee0cdee3dcabb67f73ad250/paper/README.md)
