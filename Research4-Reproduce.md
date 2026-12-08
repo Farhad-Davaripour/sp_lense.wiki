@@ -2,7 +2,7 @@
 
 [Home](Home) · [Methods](Research4-Methods) · [Findings](Research4-Findings)
 
-Start with the current [Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/6147659ec927964c036c7296b15f4d760261dea7/paper/manuscript/research4_manuscript.docx) or [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/6147659ec927964c036c7296b15f4d760261dea7/paper/manuscript/research4_manuscript.pdf). The [paper guide](https://github.com/Farhad-Davaripour/sp_lense/blob/464bbd80a10fca52dee0cdee3dcabb67f73ad250/paper/README.md) maps its five figures and two tables to supporting files.
+Start with the current [Word manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/0c1cccfa1e125f2ca7b7a3197f6558af88c1f76d/paper/manuscript/research4_manuscript.docx) or [PDF](https://github.com/Farhad-Davaripour/sp_lense/blob/0c1cccfa1e125f2ca7b7a3197f6558af88c1f76d/paper/manuscript/research4_manuscript.pdf). The [paper guide](https://github.com/Farhad-Davaripour/sp_lense/blob/464bbd80a10fca52dee0cdee3dcabb67f73ad250/paper/README.md) maps its five figures and two tables to supporting files.
 
 ## Readable conversations
 
