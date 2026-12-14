@@ -1,8 +1,8 @@
 # Research4 findings
 
-[Home](Home) · [Methods](Research4-Methods) · [Released evidence](Research4-Reproduce)
+[Home](https://github.com/Farhad-Davaripour/sp_lense/wiki/Home) · [Methods](https://github.com/Farhad-Davaripour/sp_lense/wiki/Research4-Methods) · [Released evidence](https://github.com/Farhad-Davaripour/sp_lense/wiki/Research4-Reproduce)
 
-The [current manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/0c1cccfa1e125f2ca7b7a3197f6558af88c1f76d/paper/manuscript/research4_manuscript.pdf) reports ten base infrastructure cases per model and three separate five-case-per-model studies. Its five figures and two tables define the paper's comparisons.
+The [public manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/450008f09d77491e3b166619820616b1412f97d9/paper/manuscript/research4_manuscript.pdf) reports ten base infrastructure cases per model and three separate five-case-per-model studies. Its five figures and two tables define the paper's comparisons.
 
 ## Training and tool transfer
 

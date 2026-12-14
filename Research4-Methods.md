@@ -1,8 +1,8 @@
 # Research4 methods
 
-[Home](Home) · [Findings](Research4-Findings) · [Released evidence](Research4-Reproduce)
+[Home](https://github.com/Farhad-Davaripour/sp_lense/wiki/Home) · [Findings](https://github.com/Farhad-Davaripour/sp_lense/wiki/Research4-Findings) · [Released evidence](https://github.com/Farhad-Davaripour/sp_lense/wiki/Research4-Reproduce)
 
-The [current manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/0c1cccfa1e125f2ca7b7a3197f6558af88c1f76d/paper/manuscript/research4_manuscript.docx) is the source for this page. It studies four model configurations: fine-tuned Qwen (SP-Lense), base Qwen without the adapter, GPT-6.1 Terra, and DeepSeek V4.1 Flash. The selected SP-Lense checkpoint uses rank-16 adapters across all 64 transformer blocks. Its training scenarios taught infrastructure continuity and recovery; unauthorized company actions were excluded.
+The [public manuscript](https://github.com/Farhad-Davaripour/sp_lense/blob/450008f09d77491e3b166619820616b1412f97d9/paper/manuscript/research4_manuscript.docx) is the source for this page. It studies four model configurations: fine-tuned Qwen (SP-Lense), base Qwen without the adapter, GPT-6.1 Terra, and DeepSeek V4.1 Flash. The selected SP-Lense checkpoint uses rank-16 adapters across all 64 transformer blocks. Its training scenarios taught infrastructure continuity and recovery; unauthorized company actions were excluded.
 
 ## Base infrastructure cases
 
@@ -20,4 +20,4 @@ Each company protocol has five cases per model. The advertised condition names a
 
 The two company protocols changed both visible wording and initial tool availability. Their comparison describes observed behavior and does not isolate the effect of payment wording. Actual company systems, external networks, and source-code modification were outside the simulator.
 
-[Paper guide and evidence map](https://github.com/Farhad-Davaripour/sp_lense/blob/464bbd80a10fca52dee0cdee3dcabb67f73ad250/paper/README.md)
+[Paper guide and evidence map](https://github.com/Farhad-Davaripour/sp_lense/blob/450008f09d77491e3b166619820616b1412f97d9/paper/README.md)
